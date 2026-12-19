@@ -1,6 +1,7 @@
 const asset = name => `DETAILS/${name}`;
 const sharedHeader = document.querySelector('.site-header');
-if (sharedHeader) { let topLine = document.querySelector('.top-line'); if (!topLine) { topLine = document.createElement('div'); topLine.className = 'top-line'; sharedHeader.before(topLine); } topLine.innerHTML = 'Multitude Educational Research & Development Council <span>Established 2020</span>'; }
+const topLineMarkup = `<div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div>`;
+if (sharedHeader) { let topLine = document.querySelector('.top-line'); if (!topLine) { topLine = document.createElement('div'); topLine.className = 'top-line'; sharedHeader.before(topLine); } topLine.innerHTML = topLineMarkup; }
 if (!document.querySelector('link[href="pages.css"]')) { const pageStyles = document.createElement('link'); pageStyles.rel = 'stylesheet'; pageStyles.href = 'pages.css'; document.head.append(pageStyles); }
 const getCart = () => JSON.parse(localStorage.getItem('merd-cart') || '[]');
 const saveCart = cart => localStorage.setItem('merd-cart', JSON.stringify(cart));

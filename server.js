@@ -8,6 +8,14 @@ const { MERD_BOOKS, MERD_GALLERY, MERD_BLOGS } = require('./data.js');
 
 const root = __dirname;
 const port = Number(process.env.PORT || 4173);
+const devMode = process.env.MERD_DEV_MODE !== '0';
+const devVersion = () => fs.readdirSync(root)
+  .filter(file => /\.(html|css|js)$/i.test(file))
+  .sort()
+  .map(file => {
+    try { const stat = fs.statSync(path.join(root, file)); return `${file}:${stat.mtimeMs}:${stat.size}`; } catch { return ''; }
+  })
+  .join('|');
 try {
   const envPath = path.join(root, '.env');
   if (fs.existsSync(envPath)) for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
@@ -96,10 +104,21 @@ function api(req, res, pathname) {
 }
 
 function serve(req, res, pathname) {
+  if (devMode && pathname === '/__dev_reload.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(`(()=>{let version;const check=async()=>{try{const response=await fetch('/__dev_version',{cache:'no-store'});const data=await response.json();if(version&&version!==data.version)return location.reload();version=data.version}catch{}};check();setInterval(check,1000)})();`);
+  }
+  if (devMode && pathname === '/__dev_version') return json(res, 200, { version: devVersion() });
   let file = pathname === '/' ? 'index.html' : pathname.slice(1); if (file.includes('..')) return json(res,400,{error:'Invalid path'});
   const target = path.join(root, file); if (!target.startsWith(root) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) return json(res,404,{error:'Not found'});
-  const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf' }; res.writeHead(200, { 'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(target).pipe(res);
+  const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf' };
+  if (devMode && path.extname(target).toLowerCase() === '.html') {
+    const html = fs.readFileSync(target, 'utf8').replace(/<\/body>/i, '<script src="/__dev_reload.js"></script></body>');
+    res.writeHead(200, { 'Content-Type': types['.html'], 'Cache-Control': 'no-store' });
+    return res.end(html);
+  }
+  res.writeHead(200, { 'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(target).pipe(res);
 }
 
 const server = http.createServer((req, res) => { const pathname = new URL(req.url, `http://${req.headers.host || 'localhost'}`).pathname; if (pathname.startsWith('/api/')) return Promise.resolve(api(req, res, pathname)).catch(error => { console.error(error); if (!res.headersSent) json(res,500,{error:'Server error'}); }); serve(req,res,pathname); });
-server.listen(port, () => console.log(`MERD server running at http://localhost:${port}\nAdmin email: ${adminEmail}\nAdmin password: ${adminPassword}`));
+server.listen(port, () => console.log(`MERD server running at http://localhost:${port}\nDEV MODE: ${devMode ? 'ON' : 'OFF'}\nAdmin email: ${adminEmail}\nAdmin password: ${adminPassword}`));
