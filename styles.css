@@ -745,7 +745,8 @@
 .mobile-cart-link{display:none}@media(max-width:900px){.site-header>.button.small{display:none}.main-nav.open .mobile-cart-link{display:block;padding:10px 14px;line-height:1;background:var(--gold);color:var(--navy);border-radius:6px;text-align:center;font-weight:700;margin-top:5px}}
 
 /* Equalize homepage catalogue card content and keep both commerce buttons aligned. */
-.publications-section .book-card{display:flex;flex-direction:column;justify-content:flex-start;min-height:432px}
-.publications-section .book-card h3{min-height:3.25em;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.publications-section .book-card{height:432px;min-height:432px;display:flex;flex-direction:column;justify-content:flex-start}
+.publications-section .book-card .book-cover,.publications-section .book-card:not(.has-cover):before{height:270px;aspect-ratio:auto;object-fit:cover;flex:0 0 270px}
+.publications-section .book-card h3{height:3.25em;min-height:3.25em;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .publications-section .book-card-commerce{margin-top:auto;width:100%;padding-top:12px}
-@media(max-width:700px){.publications-section .book-card{min-height:374px}.publications-section .book-card h3{min-height:2.2em;-webkit-line-clamp:2}.publications-section .book-card-commerce{padding-top:9px}}
+@media(max-width:700px){.publications-section .book-card{height:400px;min-height:400px}.publications-section .book-card .book-cover,.publications-section .book-card:not(.has-cover):before{height:212px;flex-basis:212px}.publications-section .book-card h3{height:2.2em;min-height:2.2em;-webkit-line-clamp:2}.publications-section .book-card-commerce{padding-top:9px}}
