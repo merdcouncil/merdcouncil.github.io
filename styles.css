@@ -740,3 +740,4 @@
   .hero-stats div{gap:2px}
   .hero-art{height:300px}
 }
+@media(max-width:900px){.main-nav.open{gap:5px}}

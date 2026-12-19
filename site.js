@@ -53,6 +53,8 @@ async function renderBooks() {
     const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
     if (!items.includes(book.id)) items.push(book.id);
     localStorage.setItem('merd-cart', JSON.stringify(items));
+    const cartCount = document.querySelector('#cart-count');
+    if (cartCount) cartCount.textContent = items.length;
     if (action.dataset.cardAction === 'buy') location.href = 'checkout.html';
     else { action.textContent = 'Added'; action.disabled = true; }
   });
