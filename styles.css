@@ -24,6 +24,17 @@
   .hero-art{height:300px}
 }
 
+/* Final mobile impact marquee override: one continuous left-to-right row. */
+@media(max-width:520px){
+  .dark-section{overflow:hidden}
+  .dark-section .focus-grid{display:flex!important;flex-wrap:nowrap;width:max-content;max-width:none;gap:0;border:0;animation:merd-focus-scroll-right 32s linear infinite!important;transform:translate3d(-50%,0,0);will-change:transform}
+  .dark-section .focus-grid article{display:flex!important;flex-direction:column;justify-content:flex-start;flex:0 0 38vw!important;width:38vw;min-height:116px;margin-right:8px;padding:15px 13px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));box-shadow:0 10px 24px rgba(0,0,0,.14)}
+  .dark-section .focus-grid article:nth-child(2n){border-right:1px solid rgba(255,255,255,.14)}
+  .dark-section .focus-grid h3{font-size:16px;line-height:1.12;letter-spacing:-.02em;margin:17px 0 6px}
+  .dark-section .focus-grid span{font-size:9px}
+  .dark-section .focus-grid .mobile-focus-clone{display:flex!important}
+}
+
 /* Mobile premium scale: tighter type, controls and hero artwork. */
 @media(max-width:520px){
   .hero.page-section{padding:30px 6vw 26px}
