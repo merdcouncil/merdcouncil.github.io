@@ -1,0 +1,12 @@
+merd.sqlite
+merd.sqlite-shm
+merd.sqlite-wal
+.merd-admin-password
+.env
+node_modules/
+qa-screenshots/
+test-results/
+_inspection_tmp/
+DETAILS/WhatsApp Chat*
+DETAILS/PTT-*.opus
+DETAILS/*.pdf

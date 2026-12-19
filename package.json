@@ -1,0 +1,7 @@
+{
+  "name": "merd-council-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "nodemailer": "^7.0.3" }
+}
