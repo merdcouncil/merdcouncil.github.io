@@ -741,3 +741,5 @@
   .hero-art{height:300px}
 }
 @media(max-width:900px){.main-nav.open{gap:5px}}
+@media(max-width:900px){.main-nav.open,.nav.open{gap:5px}.main-nav.open a,.nav.open a{padding:0;line-height:16px}}
+.mobile-cart-link{display:none}@media(max-width:900px){.site-header>.button.small{display:none}.main-nav.open .mobile-cart-link{display:block;padding:10px 14px;line-height:1;background:var(--gold);color:var(--navy);border-radius:6px;text-align:center;font-weight:700;margin-top:5px}}

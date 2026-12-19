@@ -3,6 +3,7 @@ const sharedHeader = document.querySelector('.site-header');
 const topLineMarkup = `<div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div>`;
 if (sharedHeader) { let topLine = document.querySelector('.top-line'); if (!topLine) { topLine = document.createElement('div'); topLine.className = 'top-line'; sharedHeader.before(topLine); } topLine.innerHTML = topLineMarkup; }
 if (!document.querySelector('link[href="pages.css"]')) { const pageStyles = document.createElement('link'); pageStyles.rel = 'stylesheet'; pageStyles.href = 'pages.css'; document.head.append(pageStyles); }
+document.querySelectorAll('.nav, .main-nav').forEach(nav => { if (nav.querySelector('[data-mobile-cart]')) return; const cartLink = document.createElement('a'); cartLink.href = 'cart.html'; cartLink.textContent = 'Cart'; cartLink.className = 'mobile-cart-link'; cartLink.dataset.mobileCart = 'true'; nav.append(cartLink); });
 const getCart = () => JSON.parse(localStorage.getItem('merd-cart') || '[]');
 const saveCart = cart => localStorage.setItem('merd-cart', JSON.stringify(cart));
 
@@ -24,6 +25,10 @@ async function catalogData() { try { const response = await fetch('/api/books');
 async function renderBooks() {
   const grid = document.querySelector('#book-grid');
   if (!grid) return;
+  const previewModal = document.querySelector('#publication-modal');
+  const previewContent = document.querySelector('#publication-modal-content');
+  previewModal?.querySelector('.publication-modal-close')?.addEventListener('click', () => previewModal.close());
+  previewModal?.addEventListener('click', event => { if (event.target === previewModal) previewModal.close(); });
   const catalog = await catalogData();
   const search = document.querySelector('#book-search');
   const filters = document.querySelector('#filters');
@@ -47,9 +52,31 @@ async function renderBooks() {
     const card = event.target.closest('.book-card');
     if (!action && !card) return;
     event.preventDefault();
-    if (!action) { location.href = `book.html?id=${card.dataset.id}`; return; }
     const book = catalog.find(item => item.id === Number(card.dataset.id));
     if (!book) return;
+    if (!action) {
+      if (window.matchMedia('(max-width: 700px)').matches || !previewModal || !previewContent) {
+        location.href = `book.html?id=${card.dataset.id}`;
+        return;
+      }
+      const extra = typeof MERD_BOOK_DETAILS !== 'undefined' ? (MERD_BOOK_DETAILS[book.id - 1] || {}) : {};
+      const description = extra.bnDescription || book.description || 'Description not supplied in the verified catalogue record.';
+      const subtitle = extra.bnSubtitle || extra.enSubtitle || book.subtitle || '';
+      const cleanDescription = description.replace(/^विवरण:\s*/, '').replace(/^विषयवस्तु:\s*/, '');
+      previewContent.innerHTML = `<div class="publication-modal-layout"><div class="publication-modal-cover">${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="publication-cover-pending">MERD<br>PUBLICATION</div>'}<span>${book.category} · Publication ${String(book.id).padStart(2, '0')}</span></div><div class="publication-modal-copy"><div class="publication-modal-meta">${book.category} · Catalogue edition</div><h2>${book.title}</h2>${subtitle ? `<p class="publication-modal-subtitle">${subtitle}</p>` : ''}<div class="publication-modal-price">Price on request</div><section class="publication-modal-description"><span>Book description</span><p>${cleanDescription}</p></section><div class="publication-modal-actions"><button type="button" data-modal-cart>Add to cart</button><button type="button" data-modal-buy>Buy now</button></div></div></div>`;
+      if (!previewModal.open) previewModal.showModal();
+      const modalCart = () => {
+        const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
+        if (!items.includes(book.id)) items.push(book.id);
+        localStorage.setItem('merd-cart', JSON.stringify(items));
+        const badge = document.querySelector('#cart-count');
+        if (badge) badge.textContent = items.length;
+        return items;
+      };
+      previewContent.querySelector('[data-modal-cart]').addEventListener('click', event => { modalCart(); event.currentTarget.textContent = 'Added to cart'; event.currentTarget.disabled = true; });
+      previewContent.querySelector('[data-modal-buy]').addEventListener('click', () => { localStorage.setItem('merd-cart', JSON.stringify([book.id])); location.href = 'checkout.html'; });
+      return;
+    }
     const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
     if (!items.includes(book.id)) items.push(book.id);
     localStorage.setItem('merd-cart', JSON.stringify(items));
