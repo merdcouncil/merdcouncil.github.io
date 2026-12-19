@@ -37,11 +37,25 @@ async function renderBooks() {
     if (sort?.value === 'title') rows = [...rows].sort((a, b) => a.title.localeCompare(b.title));
     if (sort?.value === 'newest') rows = [...rows].sort((a, b) => b.id - a.id);
     document.querySelector('#book-count').textContent = `${rows.length} of ${catalog.length} titles`;
-    grid.innerHTML = rows.map(book => `<a class="book-card" href="book.html?id=${book.id}">${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="cover-placeholder small">Cover pending</div>'}<span class="num">${String(book.id).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3></a>`).join('');
+    grid.innerHTML = rows.map(book => `<article class="book-card${book.cover ? ' has-cover' : ''}" data-id="${book.id}">${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="cover-placeholder small">Cover pending</div>'}<span class="num">${String(book.id).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3><div class="book-card-commerce"><div class="book-card-rating"><span>★</span><strong>New</strong><small>Catalogue edition</small></div><div class="book-card-price">Price on request</div><div class="book-card-actions"><button type="button" data-card-action="cart">Add to cart</button><button type="button" data-card-action="buy">Buy now</button></div></div></article>`).join('');
   };
   search.addEventListener('input', paint);
   sort?.addEventListener('change', paint);
   filters.addEventListener('click', event => { const button = event.target.closest('button'); if (!button) return; category = button.dataset.cat; filters.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button)); paint(); });
+  grid.addEventListener('click', event => {
+    const action = event.target.closest('[data-card-action]');
+    const card = event.target.closest('.book-card');
+    if (!action && !card) return;
+    event.preventDefault();
+    if (!action) { location.href = `book.html?id=${card.dataset.id}`; return; }
+    const book = catalog.find(item => item.id === Number(card.dataset.id));
+    if (!book) return;
+    const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
+    if (!items.includes(book.id)) items.push(book.id);
+    localStorage.setItem('merd-cart', JSON.stringify(items));
+    if (action.dataset.cardAction === 'buy') location.href = 'checkout.html';
+    else { action.textContent = 'Added'; action.disabled = true; }
+  });
   paint();
 }
 
@@ -51,8 +65,12 @@ async function renderBookDetail() {
   const catalog = await catalogData();
   const id = Number(new URLSearchParams(location.search).get('id'));
   const book = catalog.find(item => item.id === id) || catalog[0];
-  detail.innerHTML = `${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="cover-placeholder">ORIGINAL COVER<br>TO BE CONFIRMED</div>'}<div><div class="meta">${book.category} · Publication ${String(book.id).padStart(2, '0')}</div><h1>${book.title}</h1><p>${book.description || 'Description not supplied in the verified public record.'}</p><p><strong>Author:</strong> ${book.author}</p><p><strong>Price:</strong> ${book.price === null ? 'To be confirmed' : `₹${book.price}`}</p><button class="button" data-add="${book.id}">Add to cart</button><div class="notice" style="margin-top:18px">Orders are stored securely for fulfilment. Payment gateway integration will be enabled after client confirmation.</div></div>`;
+  const extra = typeof MERD_BOOK_DETAILS !== 'undefined' ? (MERD_BOOK_DETAILS[book.id - 1] || {}) : {};
+  const subtitle = extra.enSubtitle || book.description || 'Publication details will be updated after verification.';
+  const description = extra.bnDescription || book.description || 'Description not supplied in the verified public record.';
+  detail.innerHTML = `<div class="product-detail-page"><div class="product-visual"><div class="product-visual-actions"><button type="button" aria-label="Save publication">♡</button><button type="button" aria-label="Share publication">↗</button></div>${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="cover-placeholder">ORIGINAL COVER<br>TO BE CONFIRMED</div>'}<div class="product-record">${book.category} · Publication ${String(book.id).padStart(2, '0')}</div></div><div class="product-copy"><div class="meta">${book.category} · Publication ${String(book.id).padStart(2, '0')}</div><h1>${book.title}</h1><p class="product-subtitle">${subtitle}</p><span class="product-badge">Catalogue edition</span><div class="product-price">Price on request</div><p class="product-summary">${description}</p></div><div class="product-panels"><details class="product-panel" open><summary>Product highlights <span>⌃</span></summary><div class="highlight-grid"><div><small>Category</small><strong>${book.category}</strong></div><div><small>Publication</small><strong>Record ${String(book.id).padStart(2, '0')}</strong></div><div><small>Author</small><strong>${book.author || 'Details pending'}</strong></div><div><small>Availability</small><strong>Catalogue preview</strong></div></div></details><details class="product-panel"><summary>All details <span>⌄</span></summary><p>${description}</p></details><section class="product-panel review-panel"><h2>Ratings and reviews</h2><div class="review-empty"><strong>No verified ratings yet</strong><span>Reviews will appear after publication feedback is approved.</span></div></section></div><div class="product-actions"><button class="button button-outline" data-add="${book.id}">Add to cart</button><button class="button button-buy" data-buy="${book.id}">Buy now</button></div></div>`;
   detail.querySelector('[data-add]').addEventListener('click', () => { const cart = getCart(); if (!cart.includes(book.id)) cart.push(book.id); saveCart(cart); const status = document.querySelector('#cart-status'); if (status) status.textContent = `${cart.length} item(s) in cart`; });
+  detail.querySelector('[data-buy]').addEventListener('click', () => { saveCart([book.id]); location.href = 'checkout.html'; });
 }
 
 function renderBlog() {
