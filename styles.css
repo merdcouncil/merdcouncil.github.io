@@ -58,6 +58,16 @@
   .publications-section .book-card h3{display:-webkit-box;overflow:hidden;margin:7px 0 0;font-size:15px;line-height:1.12;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .publications-section .home-catalogue-cta{margin:22px 4px 0;padding-top:16px}
   .publications-section .home-catalogue-cta .button{width:100%;justify-content:center;border-radius:10px}
+  .publications-section .book-card-commerce{margin-top:8px}
+  .publications-section .book-card-rating{display:flex;align-items:center;gap:4px;font-size:10px;color:#147b3d}
+  .publications-section .book-card-rating span{font-size:13px;color:#148343}
+  .publications-section .book-card-rating strong{font-size:10px;color:var(--ink)}
+  .publications-section .book-card-rating small{margin-left:auto;color:#7b8796;font-size:8px;white-space:nowrap}
+  .publications-section .book-card-price{margin-top:5px;color:var(--ink);font-size:11px;font-weight:700}
+  .publications-section .book-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+  .publications-section .book-card-actions button{min-width:0;padding:7px 3px;border:1px solid #d8dce2;border-radius:7px;background:#fff;color:var(--ink);font:700 9px/1.1 "DM Sans",sans-serif;cursor:pointer}
+  .publications-section .book-card-actions button:last-child{border-color:#ffd21c;background:#ffd21c;color:#1e1e1e}
+  .publications-section .book-card-actions button:disabled{opacity:.65}
 }
 
 /* Final mobile impact marquee override: one continuous left-to-right row. */
