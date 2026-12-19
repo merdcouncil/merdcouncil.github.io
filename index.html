@@ -64,6 +64,7 @@
         <div class="catalogue-tools"><input id="book-search" type="search" placeholder="Search titles…" aria-label="Search books" /><div id="book-count" class="book-count"></div></div>
         <div class="filter-row" id="category-filters" aria-label="Filter books"></div>
         <div id="book-grid" class="book-grid"></div>
+        <div class="home-catalogue-cta"><span>Explore the complete MERD catalogue</span><a class="button button-gold" href="publications.html">View all publications <span>→</span></a></div>
       </section>
 
       <section class="page-section contact-section" id="contact">
@@ -77,6 +78,6 @@
       </section>
     </main>
     <dialog id="book-modal" class="book-modal"><button class="modal-close" aria-label="Close book detail">×</button><div id="book-detail"></div></dialog><dialog id="gallery-modal" class="gallery-modal"><button onclick="this.closest('dialog').close()" aria-label="Close image">×</button><img alt="Expanded gallery image"></dialog>
-    <script src="script.js"></script><script>document.querySelector('[data-gallery]')?.addEventListener('click',e=>{const img=e.target.closest('img'),modal=document.querySelector('#gallery-modal');if(!img||!modal)return;modal.querySelector('img').src=img.src;modal.showModal()});document.querySelector('#gallery-modal')?.addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});</script>
+    <script src="book-details.js"></script><script src="script.js"></script><script>document.querySelector('[data-gallery]')?.addEventListener('click',e=>{const img=e.target.closest('img'),modal=document.querySelector('#gallery-modal');if(!img||!modal)return;modal.querySelector('img').src=img.src;modal.showModal()});document.querySelector('#gallery-modal')?.addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});</script>
   </body>
 </html>

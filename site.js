@@ -27,16 +27,20 @@ async function renderBooks() {
   const catalog = await catalogData();
   const search = document.querySelector('#book-search');
   const filters = document.querySelector('#filters');
+  const sort = document.querySelector('#book-sort');
   let category = 'All';
   const categories = ['All', ...new Set(catalog.map(book => book.category))];
   filters.innerHTML = categories.map(item => `<button class="${item === 'All' ? 'active' : ''}" data-cat="${item}">${item}</button>`).join('');
   const paint = () => {
     const query = (search.value || '').toLowerCase();
-    const rows = catalog.filter(book => (category === 'All' || book.category === category) && `${book.title} ${book.category}`.toLowerCase().includes(query));
+    let rows = catalog.filter(book => (category === 'All' || book.category === category) && `${book.title} ${book.category}`.toLowerCase().includes(query));
+    if (sort?.value === 'title') rows = [...rows].sort((a, b) => a.title.localeCompare(b.title));
+    if (sort?.value === 'newest') rows = [...rows].sort((a, b) => b.id - a.id);
     document.querySelector('#book-count').textContent = `${rows.length} of ${catalog.length} titles`;
     grid.innerHTML = rows.map(book => `<a class="book-card" href="book.html?id=${book.id}">${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="cover-placeholder small">Cover pending</div>'}<span class="num">${String(book.id).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3></a>`).join('');
   };
   search.addEventListener('input', paint);
+  sort?.addEventListener('change', paint);
   filters.addEventListener('click', event => { const button = event.target.closest('button'); if (!button) return; category = button.dataset.cat; filters.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button)); paint(); });
   paint();
 }

@@ -24,6 +24,20 @@
   .hero-art{height:300px}
 }
 
+/* Mobile product-sheet polish for the catalogue modal. */
+@media(max-width:600px){
+  .book-modal{width:calc(100% - 24px);max-height:92vh;border-radius:18px;overflow:auto}
+  .book-modal::backdrop{background:rgba(8,29,59,.72);backdrop-filter:blur(8px)}
+  .book-modal .modal-close{z-index:5;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 8px 18px rgba(18,32,58,.16);font-size:24px;line-height:1}
+  .premium-book-detail{gap:20px;padding:24px 18px 20px}
+  .premium-book-detail>img,.premium-book-detail>.book-cover-placeholder{width:min(66vw,220px);border-radius:10px}
+  .premium-book-copy h2{font-size:32px;line-height:1.04}
+  .book-subtitle{font-size:16px;line-height:1.4;margin-bottom:18px}
+  .book-bengali-description{padding:14px 16px;font-size:15px;line-height:1.75;border-radius:0 10px 10px 0}
+  .book-action-row{position:sticky;bottom:0;z-index:2;margin:18px -18px 0;padding:12px 18px 4px;background:linear-gradient(180deg,rgba(255,253,248,.72),#fffdf8 35%)}
+  .book-action-row .button{border-radius:10px;min-height:46px;font-size:12px}
+}
+
 /* Final mobile impact marquee override: one continuous left-to-right row. */
 @media(max-width:520px){
   .dark-section{overflow:hidden}
@@ -439,6 +453,225 @@
     flex:initial;
   }
   .mobile-focus-clone{display:none!important}
+}
+
+/* Premium catalogue grid: six desktop books, two mobile books per row. */
+.publications-section{
+  padding-top:70px;
+  padding-bottom:70px;
+}
+.publications-section .section-heading{
+  max-width:1180px;
+  margin:0 auto 30px;
+}
+.publications-section .section-heading h2{
+  font-size:clamp(48px,5.3vw,76px);
+  letter-spacing:-.045em;
+  line-height:.95;
+}
+.publications-section .catalogue-tools,
+.publications-section .filter-row,
+.publications-section .book-grid{
+  max-width:1180px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.publications-section .catalogue-tools{margin-top:20px;margin-bottom:12px}
+.publications-section .filter-row{margin-top:10px;margin-bottom:20px}
+.publications-section .book-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:14px;
+}
+.publications-section .book-card{
+  min-height:0;
+  padding:12px 12px 14px;
+  justify-content:flex-start;
+  background:#fff;
+  border:1px solid rgba(18,32,58,.12);
+  border-radius:2px;
+  box-shadow:0 7px 18px rgba(18,32,58,.05);
+}
+.publications-section .book-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(203,164,92,.75);
+  box-shadow:0 18px 32px rgba(18,32,58,.13);
+}
+.publications-section .book-card:before{
+  height:4px;
+}
+.publications-section .book-card.has-cover:before{
+  position:absolute;
+}
+.publications-section .book-cover{
+  width:100%;
+  height:auto;
+  aspect-ratio:2 / 3;
+  object-fit:cover;
+  align-self:stretch;
+  margin:0 0 13px;
+  box-shadow:7px 7px 0 rgba(203,164,92,.2);
+  border:1px solid rgba(18,32,58,.08);
+}
+.publications-section .book-card:not(.has-cover):before{
+  position:relative;
+  inset:auto;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:auto;
+  aspect-ratio:2 / 3;
+  margin:0 0 13px;
+  background:linear-gradient(145deg,#081d3b,#163c6d);
+  color:var(--gold-light);
+  content:'MERD\\A PUBLICATION';
+  white-space:pre;
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  letter-spacing:.08em;
+  box-shadow:7px 7px 0 rgba(203,164,92,.2);
+}
+.publications-section .book-card .number{
+  font-size:9px;
+  letter-spacing:.16em;
+}
+.publications-section .book-card .category{
+  margin-top:6px;
+  font-size:8px;
+  line-height:1.25;
+  letter-spacing:.12em;
+}
+.publications-section .book-card h3{
+  margin:8px 0 0;
+  font-size:17px;
+  line-height:1.08;
+  letter-spacing:-.02em;
+}
+
+@media(max-width:1100px){
+  .publications-section .book-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .publications-section{padding-top:52px;padding-bottom:52px}
+  .publications-section .section-heading{margin-bottom:22px}
+  .publications-section .section-heading h2{font-size:clamp(42px,11vw,60px)}
+  .publications-section .book-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .publications-section .book-card{padding:8px 8px 11px}
+  .publications-section .book-cover,
+  .publications-section .book-card:not(.has-cover):before{margin-bottom:9px;box-shadow:5px 5px 0 rgba(203,164,92,.2)}
+  .publications-section .book-card h3{font-size:15px;line-height:1.08}
+  .publications-section .book-card .category{font-size:7px}
+  .publications-section .book-card .number{font-size:8px}
+}
+
+/* Amazon/Flipkart-style publication preview modal. */
+.book-modal{
+  max-width:980px;
+  width:min(94vw,980px);
+  border:1px solid rgba(18,32,58,.12);
+  border-radius:4px;
+  overflow:hidden;
+}
+.premium-book-detail{
+  grid-template-columns:minmax(220px,300px) minmax(0,1fr);
+  gap:42px;
+  padding:42px;
+  background:linear-gradient(135deg,#fffdf8,#f5efe3);
+}
+.premium-book-detail>img,
+.premium-book-detail>.book-cover-placeholder{
+  width:100%;
+  height:auto;
+  aspect-ratio:2 / 3;
+  object-fit:cover;
+  border:1px solid rgba(18,32,58,.12);
+  box-shadow:12px 12px 0 rgba(203,164,92,.3),0 22px 40px rgba(18,32,58,.14);
+}
+.premium-book-detail>.book-cover-placeholder{
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:linear-gradient(145deg,#081d3b,#1a477c);
+  color:var(--gold-light);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  letter-spacing:.08em;
+}
+.premium-book-copy{min-width:0;padding-top:8px}
+.premium-book-copy .detail-meta{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.premium-book-copy h2{
+  margin:14px 0 12px;
+  font-size:clamp(32px,4vw,54px);
+  line-height:1.02;
+  letter-spacing:-.04em;
+}
+.book-subtitle{
+  margin:0 0 24px;
+  color:var(--muted);
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  line-height:1.45;
+}
+.book-description-label{
+  margin-bottom:8px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.book-bengali-description{
+  margin:0;
+  padding:18px 20px;
+  border-left:2px solid var(--gold);
+  background:rgba(203,164,92,.1);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.9;
+}
+.book-action-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.book-action-row .button{justify-content:center;min-width:145px;padding:14px 20px;border:0;cursor:pointer}
+.button-dark{background:var(--navy);color:#fff}
+.book-cart-status{min-height:20px;margin:12px 0 0;color:var(--green);font-size:12px}
+
+@media(max-width:600px){
+  .premium-book-detail{grid-template-columns:1fr;gap:26px;padding:28px 22px}
+  .premium-book-detail>img,
+  .premium-book-detail>.book-cover-placeholder{width:min(100%,220px);margin:auto}
+  .premium-book-copy{padding-top:0}
+  .book-bengali-description{font-size:15px;line-height:1.8}
+  .book-action-row{display:grid;grid-template-columns:1fr 1fr}
+  .book-action-row .button{min-width:0;padding:13px 10px}
+}
+
+/* Home catalogue stops after two rows and hands off to the full Publications page. */
+.home-catalogue-cta{
+  max-width:1180px;
+  margin:30px auto 0;
+  padding-top:22px;
+  border-top:1px solid rgba(18,32,58,.12);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.home-catalogue-cta .button{letter-spacing:0;text-transform:none;white-space:nowrap}
+@media(max-width:520px){
+  .home-catalogue-cta{align-items:flex-start;flex-direction:column;gap:14px;margin-top:24px}
 }
 
 /* Single-line intro banner with equal, compact spacing. */
