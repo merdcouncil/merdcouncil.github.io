@@ -38,6 +38,28 @@
   .book-action-row .button{border-radius:10px;min-height:46px;font-size:12px}
 }
 
+/* Shopping-app inspired mobile catalogue layout. */
+@media(max-width:600px){
+  .publications-section{padding:22px 14px 48px;background:#f7f0f6}
+  .publications-section .section-heading{margin:0 0 18px;padding:0 4px}
+  .publications-section .section-label{font-size:9px;letter-spacing:.14em}
+  .publications-section .section-heading h2{font-size:28px;line-height:1.05;margin:10px 0 0;letter-spacing:-.03em}
+  .publications-section .catalogue-tools{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0 4px 12px}
+  .publications-section .catalogue-tools input{height:42px;min-width:0;flex:1;border:1.5px solid #168cff;border-radius:22px;padding:0 16px;background:#fff;box-shadow:0 3px 10px rgba(18,32,58,.08);font-size:13px}
+  .publications-section .book-count{font-size:9px;white-space:nowrap;letter-spacing:.05em}
+  .publications-section .filter-row{margin:0 4px 14px;gap:6px;overflow-x:auto;flex-wrap:nowrap}
+  .publications-section .filter-button{border-radius:16px;background:#fff;padding:7px 11px;font-size:10px;white-space:nowrap}
+  .publications-section .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .publications-section .book-card{min-width:0;padding:0 8px 11px;border:0;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(18,32,58,.08);overflow:hidden}
+  .publications-section .book-card:before{display:none}
+  .publications-section .book-cover,.publications-section .book-card:not(.has-cover):before{width:calc(100% + 16px);height:auto;aspect-ratio:2 / 3;margin:0 -8px 8px;border:0;border-radius:12px 12px 0 0;box-shadow:none}
+  .publications-section .book-card .number{display:inline-block;margin-top:0;color:var(--gold);font-size:8px;letter-spacing:.12em}
+  .publications-section .book-card .category{display:block;margin-top:4px;color:#7b8796;font-size:7px;letter-spacing:.08em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .publications-section .book-card h3{display:-webkit-box;overflow:hidden;margin:7px 0 0;font-size:15px;line-height:1.12;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .publications-section .home-catalogue-cta{margin:22px 4px 0;padding-top:16px}
+  .publications-section .home-catalogue-cta .button{width:100%;justify-content:center;border-radius:10px}
+}
+
 /* Final mobile impact marquee override: one continuous left-to-right row. */
 @media(max-width:520px){
   .dark-section{overflow:hidden}
