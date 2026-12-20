@@ -109,7 +109,7 @@ function serve(req, res, pathname) {
     return res.end(`(()=>{let version;const check=async()=>{try{const response=await fetch('/__dev_version',{cache:'no-store'});const data=await response.json();if(version&&version!==data.version)return location.reload();version=data.version}catch{}};check();setInterval(check,1000)})();`);
   }
   if (devMode && pathname === '/__dev_version') return json(res, 200, { version: devVersion() });
-  let file = pathname === '/' ? 'index.html' : pathname.slice(1); if (file.includes('..')) return json(res,400,{error:'Invalid path'});
+  let file; try { file = pathname === '/' ? 'index.html' : decodeURIComponent(pathname.slice(1)); } catch { return json(res,400,{error:'Invalid path'}); } if (file.includes('..')) return json(res,400,{error:'Invalid path'});
   const target = path.join(root, file); if (!target.startsWith(root) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) return json(res,404,{error:'Not found'});
   const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.pdf':'application/pdf' };
   if (devMode && path.extname(target).toLowerCase() === '.html') {
