@@ -2,7 +2,10 @@ const asset = name => `DETAILS/${name}`;
 const sharedHeader = document.querySelector('.site-header');
 const topLineMarkup = `<div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div>`;
 if (sharedHeader) { let topLine = document.querySelector('.top-line'); if (!topLine) { topLine = document.createElement('div'); topLine.className = 'top-line'; sharedHeader.before(topLine); } topLine.innerHTML = topLineMarkup; }
+if (document.querySelector('#blog-grid')) document.body.classList.add('blog-list-page');
+if (document.querySelector('#article')) document.body.classList.add('blog-detail-page');
 if (!document.querySelector('link[href="pages.css"]')) { const pageStyles = document.createElement('link'); pageStyles.rel = 'stylesheet'; pageStyles.href = 'pages.css'; document.head.append(pageStyles); }
+if (document.querySelector('#blog-grid, #article') && !document.querySelector('link[href="blog.css"]')) { const blogStyles = document.createElement('link'); blogStyles.rel = 'stylesheet'; blogStyles.href = 'blog.css'; document.head.append(blogStyles); }
 document.querySelectorAll('.nav, .main-nav').forEach(nav => { if (nav.querySelector('[data-mobile-cart]')) return; const cartLink = document.createElement('a'); cartLink.href = 'cart.html'; cartLink.textContent = 'Cart'; cartLink.className = 'mobile-cart-link'; cartLink.dataset.mobileCart = 'true'; nav.append(cartLink); });
 const getCart = () => JSON.parse(localStorage.getItem('merd-cart') || '[]');
 const saveCart = cart => localStorage.setItem('merd-cart', JSON.stringify(cart));
@@ -108,14 +111,14 @@ async function renderBookDetail() {
 function renderBlog() {
   const grid = document.querySelector('#blog-grid');
   if (!grid) return;
-  grid.innerHTML = MERD_BLOGS.map(post => `<a class="blog-card" href="blog-detail.html?id=${post.id}"><img src="${asset(post.image)}" alt="${post.title}"><div class="inside"><span class="kicker">${post.type} · ${post.date}</span><h3>${post.title}</h3><p>Read the source-based story →</p></div></a>`).join('');
+  grid.innerHTML = MERD_BLOGS.map(post => `<a class="blog-card" href="blog-detail.html?id=${post.id}"><span class="blog-card-media"><img src="${asset(post.image)}" alt="${post.title}" loading="lazy"></span><div class="inside"><span class="kicker">${post.type} · ${post.date}</span><h3>${post.title}</h3><p>${post.body}</p><span class="blog-card-link">Open story <span aria-hidden="true">↗</span></span></div></a>`).join('');
 }
 
 function renderBlogDetail() {
   const article = document.querySelector('#article');
   if (!article) return;
   const post = MERD_BLOGS.find(item => item.id === new URLSearchParams(location.search).get('id')) || MERD_BLOGS[0];
-  article.innerHTML = `<span class="kicker">${post.type} · ${post.date}</span><h1>${post.title}</h1><img src="${asset(post.image)}" alt="${post.title}"><p>${post.body}</p>`;
+  article.innerHTML = `<header class="article-header"><span class="kicker">${post.type} · ${post.date}</span><h1>${post.title}</h1></header><div class="article-layout"><figure class="article-media"><img src="${asset(post.image)}" alt="${post.title}" fetchpriority="high"><figcaption>MERD source record · ${post.type}</figcaption></figure><div class="article-copy"><p>${post.body}</p><div class="article-source"><span>Editorial note</span><strong>Source-based institutional record</strong></div></div></div><nav class="article-actions" aria-label="Article navigation"><a href="blog.html">← Back to all stories</a><a href="contact.html">Contact MERD <span aria-hidden="true">↗</span></a></nav>`;
 }
 
 async function renderCart() {
