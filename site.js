@@ -118,7 +118,22 @@ function renderBlogDetail() {
   const article = document.querySelector('#article');
   if (!article) return;
   const post = MERD_BLOGS.find(item => item.id === new URLSearchParams(location.search).get('id')) || MERD_BLOGS[0];
-  article.innerHTML = `<header class="article-header"><span class="kicker">${post.type} · ${post.date}</span><h1>${post.title}</h1></header><div class="article-layout"><figure class="article-media"><img src="${asset(post.image)}" alt="${post.title}" fetchpriority="high"><figcaption>MERD source record · ${post.type}</figcaption></figure><div class="article-copy"><p>${post.body}</p><div class="article-source"><span>Editorial note</span><strong>Source-based institutional record</strong></div></div></div><nav class="article-actions" aria-label="Article navigation"><a href="blog.html">← Back to all stories</a><a href="contact.html">Contact MERD <span aria-hidden="true">↗</span></a></nav>`;
+  const shareMarkup = `<div class="article-share" aria-label="Share this story"><span class="article-share-label">Share this story</span><div class="article-share-icons"><button type="button" class="share-icon share-whatsapp" data-share-platform="whatsapp" aria-label="Share on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.9 8.9 0 0 1-13.2 7.7L3 20l.9-4.1A8.9 8.9 0 1 1 20.5 11.5Z"/><path d="M8.4 7.8c.2-.3.4-.3.7-.2l1 .5c.2.1.3.3.2.5l-.4.8c-.1.2 0 .4.1.6.4.6 1.1 1.3 1.8 1.7.2.1.4.1.6 0l.7-.4c.2-.1.4 0 .5.1l.7.8c.2.2.2.4 0 .6-.3.4-.8.7-1.3.7-.7 0-1.9-.6-3-1.6-1.1-1-1.8-2.1-1.9-2.9-.1-.5.1-1 .3-1.2Z"/></svg></button><button type="button" class="share-icon share-facebook" data-share-platform="facebook" aria-label="Share on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V4a20 20 0 0 0-2.5-.2c-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.7v8h3.5Z"/></svg></button><button type="button" class="share-icon share-instagram" data-share-platform="instagram" aria-label="Open Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r="1" class="share-dot"/></svg></button><button type="button" class="share-icon share-twitter" data-share-platform="twitter" aria-label="Share on Twitter" title="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 6.2 7.1L4.4 20h2.8l4.3-5.4 4.7 5.4H20l-6.5-7.5L19.2 4h-2.8l-3.9 4.9L8.2 4H4Z"/></svg></button><button type="button" class="share-icon share-native" data-share-platform="native" aria-label="Share this story" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="m8 11 8-5M8 13l8 5"/></svg></button></div></div>`;
+  article.innerHTML = `<header class="article-header"><span class="kicker">${post.type} · ${post.date}</span><h1>${post.title}</h1></header>${shareMarkup}<div class="article-layout"><figure class="article-media"><img src="${asset(post.image)}" alt="${post.title}" fetchpriority="high"><figcaption>MERD source record · ${post.type}</figcaption></figure><div class="article-copy"><p>${post.body}</p><div class="article-source"><span>Editorial note</span><strong>Source-based institutional record</strong></div></div></div><nav class="article-actions" aria-label="Article navigation"><a href="blog.html">← Back to all stories</a><a href="contact.html">Contact MERD <span aria-hidden="true">↗</span></a></nav>${shareMarkup}`;
+  const shareUrl = encodeURIComponent(window.location.href);
+  const shareText = encodeURIComponent(`${post.title} · MERD Council`);
+  article.querySelectorAll('[data-share-platform]').forEach(button => button.addEventListener('click', async () => {
+    const platform = button.dataset.sharePlatform;
+    if (platform === 'native') {
+      try {
+        if (navigator.share) await navigator.share({ title: post.title, text: post.body, url: window.location.href });
+        else if (navigator.clipboard) { await navigator.clipboard.writeText(window.location.href); button.title = 'Link copied'; }
+      } catch (error) { if (error.name !== 'AbortError') window.prompt('Copy this link to share:', window.location.href); }
+      return;
+    }
+    const shareLinks = { whatsapp: `https://wa.me/?text=${shareText}%20${shareUrl}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`, twitter: `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`, instagram: 'https://www.instagram.com/' };
+    window.open(shareLinks[platform], '_blank', 'noopener,noreferrer');
+  }));
 }
 
 async function renderCart() {
