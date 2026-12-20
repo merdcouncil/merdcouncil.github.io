@@ -38,3 +38,21 @@
 .catalogue .book-card-actions button:disabled{background:#e9efe9;border-color:#b9cdbd;color:#40734d;opacity:1}@media(max-width:700px){.catalogue .book-card{padding:8px 8px 11px}.catalogue .book-card img,.catalogue .book-card .cover-placeholder.small{margin:-8px -8px 9px;width:calc(100% + 16px);border:0;box-shadow:none;border-radius:12px 12px 0 0}.catalogue .book-card h3{font-size:15px}.catalogue .book-card-actions{height:32px;gap:5px}.catalogue .book-card-actions button{height:32px;font-size:9px;padding:0 3px}}
 @media(max-width:700px){.page-hero{display:none}}
 @media(max-width:700px){.catalogue{width:100%;padding-left:0;padding-right:0}.catalogue-tools,.catalogue .book-grid{width:100%;max-width:none}.catalogue-tools{border-left:0;border-right:0;border-radius:0}.catalogue .book-grid{padding-left:0;padding-right:0}}
+@media(max-width:700px){
+  .product-detail-page{padding:10px 12px 82px}
+  .product-visual{padding:0 12px}
+  .product-visual>img,.product-visual>.cover-placeholder{width:78%;margin:0 auto;aspect-ratio:2 / 3;border-radius:14px;box-shadow:0 12px 28px rgba(7,27,58,.16)}
+  .product-visual-actions{right:4px;top:8px}
+  .product-record{display:none}
+  .product-copy{padding:14px 4px 0}
+  .product-copy .meta{font-size:9px;letter-spacing:.12em}
+  .product-copy h1{font-size:30px;margin:8px 0 8px;line-height:1.05}
+  .product-language-label{display:none}
+  .product-subtitle{font-size:15px;line-height:1.42}
+  .product-badge{margin-top:12px;padding:5px 8px;font-size:10px}
+  .product-price{margin-top:9px;font-size:18px}
+  .product-summary{margin-top:10px;padding:11px 13px;font-size:13px;line-height:1.55}
+  .product-panels{margin-top:14px}
+  .product-panel{padding:14px 0}
+  .product-panel summary{font-size:17px}
+}
