@@ -1,15 +1,15 @@
 /* Pinterest-style masonry gallery: each image keeps its natural proportions. */
 .gallery-page .gallery-grid-premium {
   display: block;
-  column-count: 3;
-  column-gap: 10px;
+  column-count: 4;
+  column-gap: 0;
 }
 
 .gallery-page .gallery-card {
   height: auto;
   display: block;
   width: 100%;
-  margin: 0 0 10px;
+  margin: 0;
   break-inside: avoid;
   border: 0;
   box-shadow: none;
@@ -62,12 +62,12 @@
 
 @media (max-width: 900px) and (min-width: 601px) {
   .gallery-page .gallery-grid-premium {
-    column-count: 3;
-    column-gap: 8px;
+    column-count: 4;
+    column-gap: 0;
   }
 
   .gallery-page .gallery-card {
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
 
   .gallery-page .gallery-lightbox-nav {
@@ -82,11 +82,11 @@
 
 @media (max-width: 600px) {
   .gallery-page .gallery-grid-premium {
-    column-count: 2;
-    column-gap: 8px;
+    column-count: 4;
+    column-gap: 0;
   }
 
   .gallery-page .gallery-card {
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
 }
