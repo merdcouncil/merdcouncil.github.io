@@ -1,1 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery | MERD Council</title><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="pages.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a><button class="menu" data-menu>Menu</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a href="publications.html">Publications</a><a href="contact.html">Contact Us</a></nav></header><main><section class="page-hero"><span class="eyebrow">Gallery</span><h1>Moments from the supplied archive.</h1><p>Only client-supplied local images are displayed. External ChatGPT reference images remain design references until rights are confirmed.</p></section><section class="section"><div id="gallery-filters" class="filters"></div><div id="full-gallery" class="gallery"></div></section></main><dialog id="gallery-modal" class="gallery-modal"><button onclick="this.closest('dialog').close()" aria-label="Close image">×</button><img alt="Expanded gallery image"></dialog><footer class="footer"><a href="index.html">Home</a><a href="contact.html">Contact Us</a></footer><script src="data.js"></script><script src="site.js"></script><script>(async()=>{let items=[];try{const response=await fetch('/api/gallery');if(response.ok)items=await response.json()}catch{}if(!items.length)items=MERD_GALLERY.map((filename,index)=>({filename,title:['Publication event','Community programme','Publication presentation','Literary event','Founder portrait','Press coverage'][index],category:['Events','Programmes','Publications','Events','People','Press'][index],alt:'Client-supplied MERD archive image',rights_status:'client-supplied'}));const filter=document.querySelector('#gallery-filters');const grid=document.querySelector('#full-gallery');let category='All';const cats=['All',...new Set(items.map(x=>x.category))];filter.innerHTML=cats.map(x=>`<button class="${x==='All'?'active':''}" data-cat="${x}">${x}</button>`).join('');const paint=()=>{grid.innerHTML=items.filter(x=>category==='All'||x.category===category).map(x=>`<figure><img src="DETAILS/${x.filename}" alt="${x.alt}"><figcaption>${x.title}<small>${x.category} · ${x.rights_status}</small></figcaption></figure>`).join('');document.querySelectorAll('#full-gallery img').forEach(img=>img.addEventListener('click',()=>{const modal=document.querySelector('#gallery-modal');modal.querySelector('img').src=img.src;modal.showModal()}))};filter.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;category=button.dataset.cat;filter.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===button));paint()});paint()})()</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gallery | MERD Council</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="header.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="gallery-page">
+  <div class="top-line">Multitude Educational Research &amp; Development Council <span>Established 2020</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a>
+    <button class="menu" data-menu aria-label="Open navigation">Menu</button>
+    <nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a class="active" href="gallery.html">Gallery</a><a href="publications.html">Publications</a><a href="contact.html">Contact Us</a></nav>
+    <a class="button small" href="publications.html">Catalogue</a>
+  </header>
+  <main>
+    <section class="page-hero gallery-hero">
+      <span class="eyebrow">The visual archive</span>
+      <h1>Moments, people <em>&amp; publications.</em></h1>
+    </section>
+    <section class="gallery-section">
+      <div id="full-gallery" class="gallery-grid-premium"></div>
+    </section>
+  </main>
+  <dialog id="gallery-modal" class="gallery-lightbox"><button class="gallery-lightbox-close" type="button" aria-label="Close image">×</button><img alt="Expanded gallery image"><div class="gallery-lightbox-caption"></div></dialog>
+  <footer class="footer"><span>© MERD Council</span><a href="contact.html">Contact Us →</a></footer>
+  <script src="data.js"></script><script src="gallery-data.js"></script><script src="site.js"></script>
+  <script>
+    (() => {
+      const excludedFromGallery = new Set([
+        'IMG-20261112-WA0005.jpg',
+        'IMG-20261112-WA0006.jpg',
+        'IMG-20261125-WA0020.jpg',
+        'IMG-20261202-WA0004.jpg',
+        'IMG-20261212-WA0002.jpg'
+      ]);
+      const items = MERD_GALLERY_ARCHIVE.filter(item => !excludedFromGallery.has(item.filename));
+      const grid = document.querySelector('#full-gallery');
+      const modal = document.querySelector('#gallery-modal');
+      const modalImage = modal.querySelector('img');
+      const modalCaption = modal.querySelector('.gallery-lightbox-caption');
+      const paint = () => {
+        const visible = items;
+        grid.innerHTML = visible.map((item, index) => `<figure class="gallery-card ${index % 9 === 0 ? 'gallery-card-featured' : ''}"><button type="button" class="gallery-card-button" data-index="${items.indexOf(item)}"><img src="DETAILS/${item.filename}" alt="MERD Council archive photograph"></button></figure>`).join('');
+      };
+      grid.addEventListener('click', event => { const button = event.target.closest('[data-index]'); if (!button) return; const item = items[Number(button.dataset.index)]; modalImage.src = `DETAILS/${item.filename}`; modalImage.alt = item.alt; modalCaption.innerHTML = `<strong>${item.title}</strong><span>${item.category} · ${item.rights_status}</span>`; modal.showModal(); });
+      modal.querySelector('.gallery-lightbox-close').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+      paint();
+    })();
+  </script>
+</body>
+</html>
