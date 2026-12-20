@@ -19,8 +19,9 @@
 
 @media (max-width: 600px) {
   .gallery-page .gallery-grid-premium {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 145px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 78px;
+    gap: 5px;
   }
 
   .gallery-page .gallery-card-featured {
