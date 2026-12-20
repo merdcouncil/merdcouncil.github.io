@@ -152,6 +152,16 @@ async function renderCart() {
   if (checkout) checkout.style.display = items.length ? 'inline-flex' : 'none';
 }
 
+async function renderCheckout() {
+  const box = document.querySelector('#checkout-summary-list');
+  if (!box) return;
+  const catalog = await catalogData();
+  const items = getCart().map(id => catalog.find(book => book.id === id)).filter(Boolean);
+  const count = document.querySelector('#checkout-count');
+  if (count) count.textContent = items.length;
+  box.innerHTML = items.length ? items.map(book => `<div class="checkout-summary-item">${book.cover ? `<img src="${asset(book.cover)}" alt="${book.title} cover">` : '<div class="checkout-summary-cover"></div>'}<div><h3>${book.title}</h3><small>${book.category}</small></div></div>`).join('') : '<p class="checkout-summary-empty">Your cart is empty. Return to the catalogue to select a publication.</p>';
+}
+
 function renderOrders() {
   const table = document.querySelector('#orders');
   if (!table) return;
@@ -171,6 +181,7 @@ renderBookDetail();
 renderBlog();
 renderBlogDetail();
 renderCart();
+renderCheckout();
 renderOrders();
 const checkoutLabel = document.querySelector('.page-hero .eyebrow');
 if (checkoutLabel?.textContent.includes('Checkout preview')) { checkoutLabel.textContent = 'Secure checkout'; const copy = checkoutLabel.parentElement.querySelector('p'); if (copy) copy.textContent = 'Your order request is securely stored for fulfilment. Payment gateway integration will be added after client confirmation.'; }
