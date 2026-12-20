@@ -3,3 +3,4 @@
 @media(max-width:900px){.nav.open{gap:5px}}
 @media(max-width:900px){.nav.open{gap:5px}.nav.open a{padding:0;line-height:16px}}
 .mobile-cart-link{display:none}@media(max-width:900px){.site-header>.button.small{display:none}.nav.open .mobile-cart-link{display:block;padding:10px 14px;line-height:1;background:#d6a72c;color:#071b3a;border-radius:6px;text-align:center;font-weight:700;margin-top:5px}}
+.nav a:hover,.nav a.active{color:#9b6a00;border-color:#9b6a00}
