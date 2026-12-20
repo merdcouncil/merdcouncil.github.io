@@ -166,7 +166,9 @@ function renderOrders() {
   const table = document.querySelector('#orders');
   if (!table) return;
   const orders = JSON.parse(localStorage.getItem('merd-orders') || '[]');
-  table.innerHTML = orders.length ? orders.map(order => `<tr><td>${order.id}</td><td>${order.name}</td><td>${order.email}</td><td>${order.items} item(s)</td><td>Preview / pending payment</td></tr>`).join('') : '<tr><td colspan="5">No local preview orders yet.</td></tr>';
+  const count = document.querySelector('#admin-order-count');
+  if (count) count.textContent = `${orders.length} ${orders.length === 1 ? 'request' : 'requests'}`;
+  table.innerHTML = orders.length ? orders.map(order => `<tr><td data-label="Order">${order.id}</td><td data-label="Name">${order.name}</td><td data-label="Email">${order.email}</td><td data-label="Items">${order.items} item(s)</td><td data-label="Status"><span class="admin-status">Preview / pending payment</span></td></tr>`).join('') : '<tr><td colspan="5"><div class="admin-empty"><span class="admin-empty-icon">0</span><h3>No local preview orders yet.</h3><p>Orders submitted through checkout will appear here for review.</p><a class="button" href="publications.html">Browse publications <span aria-hidden="true">&rarr;</span></a></div></td></tr>';
 }
 
 const checkout = document.querySelector('#checkout-form');
