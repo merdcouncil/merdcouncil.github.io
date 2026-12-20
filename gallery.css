@@ -1,7 +1,7 @@
 /* Pinterest-style masonry gallery: each image keeps its natural proportions. */
 .gallery-page .gallery-grid-premium {
   display: block;
-  column-count: 4;
+  column-count: 8;
   column-gap: 0;
 }
 
@@ -62,7 +62,7 @@
 
 @media (max-width: 900px) and (min-width: 601px) {
   .gallery-page .gallery-grid-premium {
-    column-count: 4;
+    column-count: 8;
     column-gap: 0;
   }
 
