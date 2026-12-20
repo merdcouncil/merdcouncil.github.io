@@ -2,12 +2,15 @@
 .gallery-page .gallery-grid-premium {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: auto;
+  gap: 0;
   align-items: start;
 }
 
 .gallery-page .gallery-card {
   height: auto;
   align-self: start;
+  border: 0;
+  box-shadow: none;
 }
 
 .gallery-page .gallery-card-button {
@@ -32,7 +35,7 @@
   .gallery-page .gallery-grid-premium {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: auto;
-    gap: 10px;
+    gap: 0;
   }
 }
 
@@ -40,7 +43,7 @@
   .gallery-page .gallery-grid-premium {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: auto;
-    gap: 5px;
+    gap: 0;
   }
 
   .gallery-page .gallery-card-featured {
