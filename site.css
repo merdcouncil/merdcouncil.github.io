@@ -70,3 +70,4 @@
 .menu::before,.menu-toggle::before{content:'';display:block;width:22px;height:2px;background:var(--navy);box-shadow:0 -7px 0 var(--navy),0 7px 0 var(--navy)}
 .menu:hover::before,.menu-toggle:hover::before{background:var(--gold);box-shadow:0 -7px 0 var(--gold),0 7px 0 var(--gold)}
 @media(max-width:850px){.menu,.menu-toggle{display:grid}}
+@media(max-width:700px){.catalogue-tools,.catalogue .filters{display:none!important}}
