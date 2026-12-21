@@ -28,6 +28,53 @@ const galleryModal = document.querySelector('#gallery-modal');
 if (galleryModal) galleryModal.addEventListener('click', event => { if (event.target === galleryModal) galleryModal.close(); });
 
 async function catalogData() { try { const response = await fetch('/api/books'); if (response.ok) return await response.json(); } catch {} return MERD_BOOKS; }
+async function bookFolderData() { try { const response = await fetch('/api/book-folders'); if (response.ok) return await response.json(); } catch {} return []; }
+
+async function renderFolderBooks() {
+  const grid = document.querySelector('#book-grid');
+  if (!grid) return;
+  const fullCatalog = await catalogData();
+  const folders = await bookFolderData();
+  const normalize = value => String(value || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[–—-]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const catalog = folders.map(folder => {
+    const matched = fullCatalog.find(book => normalize(book.title) === normalize(folder.name));
+    return { ...(matched || {}), id: matched?.id || null, title: folder.name, category: matched?.category || 'Publication folder', cover: folder.cover, folderOnly: !matched };
+  });
+  const search = document.querySelector('#book-search');
+  const filters = document.querySelector('#filters');
+  const sort = document.querySelector('#book-sort');
+  let category = 'All';
+  const categories = ['All', ...new Set(catalog.map(book => book.category))];
+  filters.innerHTML = categories.map(item => `<button class="${item === 'All' ? 'active' : ''}" data-cat="${item}">${item}</button>`).join('');
+  const paint = () => {
+    const query = (search.value || '').toLowerCase();
+    let rows = catalog.filter(book => (category === 'All' || book.category === category) && `${book.title} ${book.category}`.toLowerCase().includes(query));
+    if (sort?.value === 'title') rows = [...rows].sort((a, b) => a.title.localeCompare(b.title));
+    document.querySelector('#book-count').textContent = `${rows.length} of ${catalog.length} folders with covers`;
+    grid.innerHTML = rows.map((book, index) => `<article class="book-card has-cover" data-folder="${encodeURIComponent(book.title)}"><img src="${encodeURI(book.cover)}" alt="${book.title} cover" loading="lazy"><span class="num">${String(index + 1).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3>${book.folderOnly ? '<p class="folder-catalogue-note">Folder cover record</p>' : `<div class="book-card-commerce"><div class="book-card-rating"><span>★</span><strong>New</strong><small>Catalogue edition</small></div><div class="book-card-price">Price on request</div><div class="book-card-actions"><button type="button" data-card-action="cart">Add to cart</button><button type="button" data-card-action="buy">Buy now</button></div></div>`}</article>`).join('');
+  };
+  search.addEventListener('input', paint);
+  sort?.addEventListener('change', paint);
+  filters.addEventListener('click', event => { const button = event.target.closest('button'); if (!button) return; category = button.dataset.cat; filters.querySelectorAll('button').forEach(item => item.classList.toggle('active', item === button)); paint(); });
+  grid.addEventListener('click', event => {
+    const action = event.target.closest('[data-card-action]');
+    const card = event.target.closest('.book-card');
+    if (!card) return;
+    event.preventDefault();
+    const book = catalog.find(item => item.title === decodeURIComponent(card.dataset.folder || ''));
+    if (!book) return;
+    if (!action) { location.href = book.folderOnly ? `book.html?folder=${encodeURIComponent(book.title)}` : `book.html?id=${book.id}`; return; }
+    if (!book.id) return;
+    const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
+    if (!items.includes(book.id)) items.push(book.id);
+    localStorage.setItem('merd-cart', JSON.stringify(items));
+    const cartCount = document.querySelector('#cart-count');
+    if (cartCount) cartCount.textContent = items.length;
+    if (action.dataset.cardAction === 'buy') location.href = 'checkout.html';
+    else { action.textContent = 'Added'; action.disabled = true; }
+  });
+  paint();
+}
 
 async function renderBooks() {
   const grid = document.querySelector('#book-grid');
@@ -99,8 +146,16 @@ async function renderBooks() {
 async function renderBookDetail() {
   const detail = document.querySelector('#book-detail');
   if (!detail) return;
+  const params = new URLSearchParams(location.search);
+  const folderName = params.get('folder');
+  if (folderName) {
+    const folder = (await bookFolderData()).find(item => item.name === folderName);
+    if (!folder) { detail.innerHTML = '<p class="notice">Publication folder not found.</p>'; return; }
+    detail.innerHTML = `<div class="product-detail-page"><div class="product-visual"><img src="${encodeURI(folder.cover)}" alt="${folder.name} cover"><div class="product-record">Original cover folder</div></div><div class="product-copy"><div class="meta">Publication folder</div><h1>${folder.name}</h1><span class="product-badge">Cover record</span><p class="product-summary">This publication is shown from the original cover folder. Verified catalogue description and purchase details are not available for this record yet.</p></div></div>`;
+    return;
+  }
   const catalog = await catalogData();
-  const id = Number(new URLSearchParams(location.search).get('id'));
+  const id = Number(params.get('id'));
   const book = catalog.find(item => item.id === id) || catalog[0];
   const extra = typeof MERD_BOOK_DETAILS !== 'undefined' ? (MERD_BOOK_DETAILS[book.id - 1] || {}) : {};
   const englishDescription = extra.enDescription || book.description || extra.enSubtitle || 'Publication details will be updated after verification.';
@@ -178,7 +233,7 @@ if (checkout) checkout.addEventListener('submit', async event => {
   try { const response = await fetch('/api/orders', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ name: form.get('name'), email: form.get('email'), notes: form.get('notes'), items: getCart() }) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Order could not be created'); saveCart([]); document.querySelector('#checkout-message').textContent = `Order ${result.id} received. Payment gateway is pending client confirmation.`; checkout.reset(); } catch (error) { document.querySelector('#checkout-message').textContent = error.message; }
 });
 
-renderBooks();
+renderFolderBooks();
 renderBookDetail();
 renderBlog();
 renderBlogDetail();

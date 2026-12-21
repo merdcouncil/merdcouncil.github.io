@@ -75,6 +75,27 @@ function api(req, res, pathname) {
   if (req.method === 'POST' && pathname === '/api/auth/login') return readBody(req).then(body => { const admin = db.prepare('SELECT * FROM admins WHERE email=?').get(safeText(body.email, 200)); if (!admin || !passwordMatches(String(body.password || ''), admin.password_hash)) return json(res, 401, { error: 'Invalid credentials' }); const token = crypto.randomBytes(32).toString('base64url'); db.prepare('INSERT INTO sessions(token_hash,admin_id,expires_at) VALUES(?,?,?)').run(hash(token), admin.id, Date.now() + 8 * 60 * 60 * 1000); res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': `merd_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800` }); res.end(JSON.stringify({ authenticated: true })); });
   if (req.method === 'POST' && pathname === '/api/auth/logout') { const token = cookies(req).merd_session; if (token) db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token)); res.writeHead(204, { 'Set-Cookie': 'merd_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' }); return res.end(); }
   if (req.method === 'GET' && pathname === '/api/books') return json(res, 200, db.prepare('SELECT * FROM books ORDER BY id').all());
+  if (req.method === 'GET' && pathname === '/api/book-folders') {
+    const bookRoot = path.join(root, 'BOOK');
+    const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.jfif']);
+    let folders = [];
+    try {
+      folders = fs.readdirSync(bookRoot, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .map(entry => {
+          const folderName = entry.name;
+          const folderPath = path.join(bookRoot, folderName);
+          const cover = fs.readdirSync(folderPath, { withFileTypes: true })
+            .filter(file => file.isFile() && imageExtensions.has(path.extname(file.name).toLowerCase()))
+            .map(file => file.name)
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))[0];
+          return cover ? { name: folderName, cover: `BOOK/${folderName}/${cover}` } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    } catch {}
+    return json(res, 200, folders);
+  }
   if (req.method === 'GET' && pathname === '/api/gallery') return json(res, 200, db.prepare('SELECT * FROM gallery WHERE visible=1 ORDER BY id DESC').all());
   if (req.method === 'GET' && pathname === '/api/blogs') return json(res, 200, db.prepare('SELECT * FROM blogs WHERE published=1 ORDER BY date DESC').all());
   if (req.method === 'GET' && pathname === '/api/content') return json(res, 200, db.prepare('SELECT key,value FROM site_content').all());
