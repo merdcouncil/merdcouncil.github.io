@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publications | MERD Council</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css"></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a><button class="menu" data-menu>Menu</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a class="active" href="publications.html">Publications</a><a href="contact.html">Contact Us</a></nav><a class="button small" href="cart.html">Cart <span id="cart-count">0</span></a></header><main><section class="page-hero"><span class="eyebrow">Publications</span><h1>A catalogue of supplied works.</h1><p>Browse all 56 titles. Covers and descriptions appear only where supported by the supplied materials.</p></section><section class="section catalogue"><div class="catalogue-tools"><input id="book-search" type="search" placeholder="Search titles…" aria-label="Search books"><div id="filters" class="filters"></div><span id="book-count" class="muted"></span></div><div id="book-grid" class="book-grid"></div></section></main><footer class="footer"><span>© MERD Council</span><a href="cart.html">View cart →</a></footer><script src="data.js"></script><script src="site.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Publications | MERD Council</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a>
+    <button class="menu" data-menu>Menu</button>
+    <nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a class="active" href="publications.html">Publications</a><a href="contact.html">Contact Us</a></nav>
+    <a class="button small" href="cart.html">Cart <span id="cart-count">0</span></a>
+  </header>
+  <main>
+    <section class="page-hero">
+      <span class="eyebrow">The MERD catalogue</span>
+      <h1>Ideas that educate.<br><em>Research that serves.</em></h1>
+      <p>Explore our complete collection of books, studies and publications.</p>
+    </section>
+    <section class="section catalogue">
+      <div class="catalogue-tools">
+        <label class="catalogue-search"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Search titles…" aria-label="Search books"></label>
+        <div id="filters" class="filters"></div>
+        <label class="sort-control" aria-label="Sort publications"><span aria-hidden="true">↕</span><select id="book-sort"><option value="default">Sort</option><option value="title">A–Z</option><option value="newest">Newest first</option></select></label>
+        <span id="book-count" class="muted"></span>
+      </div>
+      <div id="book-grid" class="book-grid"></div>
+    </section>
+  </main>
+  <footer class="footer"><span>© MERD Council</span><a href="cart.html">View cart →</a></footer>
+  <dialog id="publication-modal" class="publication-modal"><button class="publication-modal-close" type="button" aria-label="Close preview">×</button><div id="publication-modal-content"></div></dialog>
+  <script src="data.js"></script><script src="book-details.js"></script><script src="site.js"></script>
+</body>
+</html>

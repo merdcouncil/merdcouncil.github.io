@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Preview | MERD Council</title><link rel="stylesheet" href="site.css"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Local admin preview</small></span></a></header><main><section class="page-hero"><span class="eyebrow">Admin preview</span><h1>Order management.</h1><p>Orders recorded in this browser are shown below. A secure backend is still required for production.</p></section><section class="section table-wrap"><table><thead><tr><th>Order</th><th>Name</th><th>Email</th><th>Items</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table></section></main><script src="data.js"></script><script src="site.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Local order management preview for MERD Council.">
+  <title>Order Preview | MERD Council</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-orders-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MERD</span>
+      <span><strong>MERD Council</strong><small>Local admin preview</small></span>
+    </a>
+    <a class="admin-back-link" href="index.html">Back to website <span aria-hidden="true">&rarr;</span></a>
+  </header>
+
+  <main>
+    <section class="page-hero admin-orders-hero">
+      <span class="eyebrow">Admin preview</span>
+      <h1>Order management.</h1>
+      <p>Orders recorded in this browser are shown below. A secure backend is still required for production.</p>
+    </section>
+
+    <section class="admin-orders-shell">
+      <div class="admin-orders-toolbar">
+        <div><span class="eyebrow">Publication requests</span><h2>Recent orders</h2></div>
+        <span id="admin-order-count" class="admin-order-count">0 requests</span>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="order-table admin-orders-table">
+          <thead><tr><th>Order</th><th>Name</th><th>Email</th><th>Items</th><th>Status</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a href="publications.html">View publications</a><a href="contact.html">Contact Us &rarr;</a></footer>
+  <script src="data.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
