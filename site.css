@@ -71,4 +71,4 @@
 .menu:hover::before,.menu-toggle:hover::before{background:var(--gold);box-shadow:0 -7px 0 var(--gold),0 7px 0 var(--gold)}
 @media(max-width:850px){.menu,.menu-toggle{display:grid}}
 @media(max-width:700px){.catalogue-tools,.catalogue .filters{display:none!important}}
-.brand small{color:#d6a72c!important}
+.brand small{color:#071b3a!important}
