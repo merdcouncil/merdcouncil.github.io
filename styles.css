@@ -163,6 +163,15 @@
 }
 
 .mobile-focus-clone{display:none}
+
+/* Refined founder portrait frame: clearer crop, more breathing room and a subtle gold edge. */
+@media(min-width:521px){
+  .hero-art{min-height:470px}
+  .hero-art .orb{width:418px;height:418px;box-shadow:24px 24px 0 var(--gold)}
+  .hero-art img{width:300px;height:382px;object-position:center 20%;border:2px solid rgba(214,167,44,.72);border-radius:152px 152px 22px 22px;box-shadow:0 18px 34px rgba(8,29,59,.2)}
+  .art-card{right:-8px;bottom:28px;padding:20px 23px}
+}
+
 @media(max-width:520px){
   .dark-section{overflow:hidden}
   .dark-section{background:linear-gradient(145deg,#081d3b 0%,#102b50 58%,#081d3b 100%)}
