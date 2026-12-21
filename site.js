@@ -1,4 +1,5 @@
 const asset = name => `DETAILS/${name}`;
+const folderContentReady = window.MERD_FOLDER_BOOK_CONTENT ? Promise.resolve() : new Promise(resolve => { const script = document.createElement('script'); script.src = 'book-folder-content.js'; script.onload = resolve; script.onerror = resolve; document.head.append(script); });
 const sharedHeader = document.querySelector('.site-header');
 const topLineMarkup = `<div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div>`;
 if (sharedHeader) { let topLine = document.querySelector('.top-line'); if (!topLine) { topLine = document.createElement('div'); topLine.className = 'top-line'; sharedHeader.before(topLine); } topLine.innerHTML = topLineMarkup; }
@@ -33,12 +34,15 @@ async function bookFolderData() { try { const response = await fetch('/api/book-
 async function renderFolderBooks() {
   const grid = document.querySelector('#book-grid');
   if (!grid) return;
+  await folderContentReady;
   const fullCatalog = await catalogData();
   const folders = await bookFolderData();
   const normalize = value => String(value || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[–—-]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const folderBookIds = { 'Zeenatul Qur’an': 1, 'The Philosophy of Science in Islamic Thought': 5, 'The Qur’an and Modern Scientific Research': 4, 'Journey Towards Allah': 12, 'The World of the Soul and the Life of the Grave': 13, 'Ramadan - A Stepping Stone to Success': 20, 'Alokkanika (Particles of Light)': 24, 'Alokbartika (Annual Magazine)': 25, 'Fraud in the Name of Pirs': 28, 'Humanity in Moral Crisis': 30, 'Humanity in the Responsibility of Civilization': 31, 'Manhaj al-Salaf': 8, 'Manhaj of the Salaf': 33, 'Perform Salah with Understanding': 45, 'Amanah and the Transfer of Responsibilities - Islamic Principles and Guidelines': 55 };
   const catalog = folders.map(folder => {
-    const matched = fullCatalog.find(book => normalize(book.title) === normalize(folder.name));
-    return { ...(matched || {}), id: matched?.id || null, title: folder.name, category: matched?.category || 'Publication folder', cover: folder.cover, folderOnly: !matched };
+    const matched = fullCatalog.find(book => normalize(book.title) === normalize(folder.name)) || fullCatalog.find(book => book.id === folderBookIds[folder.name]);
+    const content = window.MERD_FOLDER_BOOK_CONTENT?.[folder.name];
+    return { ...(matched || {}), id: matched?.id || null, title: content?.displayTitle || folder.name, folderName: folder.name, category: matched?.category || 'Publication folder', cover: folder.cover, folderOnly: !matched, content };
   });
   const search = document.querySelector('#book-search');
   const filters = document.querySelector('#filters');
@@ -51,7 +55,7 @@ async function renderFolderBooks() {
     let rows = catalog.filter(book => (category === 'All' || book.category === category) && `${book.title} ${book.category}`.toLowerCase().includes(query));
     if (sort?.value === 'title') rows = [...rows].sort((a, b) => a.title.localeCompare(b.title));
     document.querySelector('#book-count').textContent = `${rows.length} of ${catalog.length} folders with covers`;
-    grid.innerHTML = rows.map((book, index) => `<article class="book-card has-cover" data-folder="${encodeURIComponent(book.title)}"><img src="${encodeURI(book.cover)}" alt="${book.title} cover" loading="lazy"><span class="num">${String(index + 1).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3>${book.folderOnly ? '<p class="folder-catalogue-note">Folder cover record</p>' : `<div class="book-card-commerce"><div class="book-card-rating"><span>★</span><strong>New</strong><small>Catalogue edition</small></div><div class="book-card-price">Price on request</div><div class="book-card-actions"><button type="button" data-card-action="cart">Add to cart</button><button type="button" data-card-action="buy">Buy now</button></div></div>`}</article>`).join('');
+    grid.innerHTML = rows.map((book, index) => `<article class="book-card has-cover" data-folder="${encodeURIComponent(book.folderName)}"><img src="${encodeURI(book.cover)}" alt="${book.title} cover" loading="lazy"><span class="num">${String(index + 1).padStart(2, '0')}</span><span class="cat">${book.category}</span><h3>${book.title}</h3>${book.folderOnly ? '<p class="folder-catalogue-note">Folder cover record</p>' : `<div class="book-card-commerce"><div class="book-card-rating"><span>★</span><strong>New</strong><small>Catalogue edition</small></div><div class="book-card-price">Price on request</div><div class="book-card-actions"><button type="button" data-card-action="cart">Add to cart</button><button type="button" data-card-action="buy">Buy now</button></div></div>`}</article>`).join('');
   };
   search.addEventListener('input', paint);
   sort?.addEventListener('change', paint);
@@ -61,9 +65,9 @@ async function renderFolderBooks() {
     const card = event.target.closest('.book-card');
     if (!card) return;
     event.preventDefault();
-    const book = catalog.find(item => item.title === decodeURIComponent(card.dataset.folder || ''));
+    const book = catalog.find(item => item.folderName === decodeURIComponent(card.dataset.folder || ''));
     if (!book) return;
-    if (!action) { location.href = book.folderOnly ? `book.html?folder=${encodeURIComponent(book.title)}` : `book.html?id=${book.id}`; return; }
+    if (!action) { location.href = `book.html?folder=${encodeURIComponent(book.folderName)}`; return; }
     if (!book.id) return;
     const items = JSON.parse(localStorage.getItem('merd-cart') || '[]');
     if (!items.includes(book.id)) items.push(book.id);
@@ -146,12 +150,14 @@ async function renderBooks() {
 async function renderBookDetail() {
   const detail = document.querySelector('#book-detail');
   if (!detail) return;
+  await folderContentReady;
   const params = new URLSearchParams(location.search);
   const folderName = params.get('folder');
   if (folderName) {
     const folder = (await bookFolderData()).find(item => item.name === folderName);
     if (!folder) { detail.innerHTML = '<p class="notice">Publication folder not found.</p>'; return; }
-    detail.innerHTML = `<div class="product-detail-page"><div class="product-visual"><img src="${encodeURI(folder.cover)}" alt="${folder.name} cover"><div class="product-record">Original cover folder</div></div><div class="product-copy"><div class="meta">Publication folder</div><h1>${folder.name}</h1><span class="product-badge">Cover record</span><p class="product-summary">This publication is shown from the original cover folder. Verified catalogue description and purchase details are not available for this record yet.</p></div></div>`;
+    const content = window.MERD_FOLDER_BOOK_CONTENT?.[folder.name];
+    detail.innerHTML = `<div class="product-detail-page"><div class="product-visual"><img src="${encodeURI(folder.cover)}" alt="${content?.displayTitle || folder.name} cover"><div class="product-record">Original cover folder</div></div><div class="product-copy"><div class="meta">Publication folder</div><h1>${content?.displayTitle || folder.name}</h1>${content ? `<div class="product-language-label">English subtitle</div><p class="product-subtitle">${content.enSubtitle}</p><div class="product-language-label" lang="bn">বাংলা উপশিরোনাম</div><p class="product-subtitle bengali-copy" lang="bn">${content.bnSubtitle}</p><div class="product-language-label">Description</div><p class="product-summary" lang="bn">${content.bnDescription}</p>` : '<span class="product-badge">Cover record</span><p class="product-summary">This publication is shown from the original cover folder. Verified catalogue description and purchase details are not available for this record yet.</p>'}</div></div>`;
     return;
   }
   const catalog = await catalogData();
