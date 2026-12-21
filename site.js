@@ -187,3 +187,6 @@ renderCheckout();
 renderOrders();
 const checkoutLabel = document.querySelector('.page-hero .eyebrow');
 if (checkoutLabel?.textContent.includes('Checkout preview')) { checkoutLabel.textContent = 'Secure checkout'; const copy = checkoutLabel.parentElement.querySelector('p'); if (copy) copy.textContent = 'Your order request is securely stored for fulfilment. Payment gateway integration will be added after client confirmation.'; }
+const unifiedTopLineMarkup = '<div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">बहुमुखी शिक्षा, अनुसन्धान और उन्नयन परिषद</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">बहुमुखी शिक्षा, अनुसन्धान और उन्नयन परिषद</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div>';
+document.querySelector('.top-line')?.replaceChildren();
+if (document.querySelector('.top-line')) document.querySelector('.top-line').innerHTML = unifiedTopLineMarkup;
