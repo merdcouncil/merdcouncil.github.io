@@ -4,7 +4,7 @@ const MERD_BOOKS=[
 const MERD_GALLERY=['IMG-20261210-WA0056.jpg','IMG-20261210-WA0050.jpg','IMG-20261210-WA0096.jpg','IMG-20261210-WA0162.jpg','IMG-20261210-WA0136.jpg','IMG-20261211-WA0001.jpg'];
 const MERD_BLOGS=[
  {id:'book-launch',date:'09 Dec 2026',title:'শব্দের সোপান: হৃদয়ের ভাষা',type:'Book launch',image:'IMG-20261207-WA0002.jpg',body:'The client announced a book-launch programme at the Karimganj book fair for the poetry collection “শব্দের সোপান: হৃদয়ের ভাষা”.'},
- {id:'literary-academy',date:'10 Dec 2026',title:'MERD Literary & Research Academy',type:'Publication',image:'IMG-20261210-WA0023.jpg',body:'MERD Literary & Research Academy is presented in the supplied material as a literary initiative under the aegis of MERD COUNCIL.'},
+ {id:'literary-academy',date:'10 Dec 2026',title:'MERD Literary and Research Academy',type:'Publication',image:'IMG-20261210-WA0023.jpg',body:'MERD Literary and Research Academy is presented in the supplied material as a literary initiative under the aegis of MERD COUNCIL.'},
  {id:'research-publication',date:'10 Dec 2026',title:'Education, research and publication',type:'Research',image:'IMG-20261210-WA0056.jpg',body:'The supplied website direction brings education, Islamic learning, research, literature, skills and social development into one institutional platform.'}
 ];
 if(typeof module!=='undefined') module.exports={MERD_BOOKS,MERD_GALLERY,MERD_BLOGS};
