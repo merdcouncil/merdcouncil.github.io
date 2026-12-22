@@ -1,5 +1,5 @@
 (function () {
-  const upiId = 'anjuman-e-tartilul@ucobank';
+  const upiId = 'merdcouncil@ucobank';
   const payeeName = 'Anjuman-E-Tartilul Quran';
   const donateLinks = document.querySelectorAll('[data-mobile-donate]');
   if (!donateLinks.length || document.querySelector('#donation-dialog')) return;
