@@ -262,3 +262,18 @@ const unifiedTopLineMarkup = '<div class="top-line-track"><div class="top-line-g
 document.querySelector('.top-line')?.replaceChildren();
 if (document.querySelector('.top-line')) document.querySelector('.top-line').innerHTML = unifiedTopLineMarkup;
 
+// Keep the founder's official name consistent across every page and viewport.
+const founderOfficialName = 'A.K.M. Kamil Hussain Talukder Al-Imdadi';
+const founderNamePattern = /A\.K\.M\. Kamil Hussain Talukder(?:\s+Al[- ]Imdadi)?/g;
+const founderTextWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+const founderTextNodes = [];
+while (founderTextWalker.nextNode()) founderTextNodes.push(founderTextWalker.currentNode);
+founderTextNodes.forEach(node => {
+  if (founderNamePattern.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(founderNamePattern, founderOfficialName);
+  founderNamePattern.lastIndex = 0;
+});
+document.querySelectorAll('[alt]').forEach(image => {
+  image.alt = image.alt.replace(founderNamePattern, founderOfficialName);
+  founderNamePattern.lastIndex = 0;
+});
+

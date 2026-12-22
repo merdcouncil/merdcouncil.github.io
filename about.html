@@ -119,5 +119,8 @@
     const newspaperTrack=document.querySelector('.about-newspapers-track');
     if(newspaperTrack) newspaperTrack.insertAdjacentHTML('beforeend', newspaperTrack.innerHTML);
   </script>
+  <script>
+    (() => { const re=/A\.K\.M\. Kamil Hussain Talukder(?:\s+Al[- ]Imdadi)?/g, name='A.K.M. Kamil Hussain Talukder Al-Imdadi', walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode); nodes.forEach(node=>{node.nodeValue=node.nodeValue.replace(re,name); re.lastIndex=0;}); })();
+  </script>
 </body>
 </html>
