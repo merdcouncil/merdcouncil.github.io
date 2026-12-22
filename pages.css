@@ -46,3 +46,5 @@
 .about-newspapers-track figure{padding:0;background:transparent;display:block;overflow:hidden}
 .about-newspapers-track img{object-fit:cover;object-position:center}
 @media(max-width:700px){.about-newspapers-track figure{padding:0}}
+.menu:hover,.menu-toggle:hover{color:#071B3A!important}
+.menu:hover::before,.menu-toggle:hover::before{background:#071B3A!important;box-shadow:0 -7px 0 #071B3A,0 7px 0 #071B3A!important}
