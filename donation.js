@@ -1,5 +1,5 @@
 (function () {
-  const upiId = 'anjuman-etartilul@ucobank';
+  const upiId = 'anjuman-e-tartilul@ucobank';
   const payeeName = 'Anjuman-E-Tartilul Quran';
   const donateLinks = document.querySelectorAll('[data-mobile-donate]');
   if (!donateLinks.length || document.querySelector('#donation-dialog')) return;
@@ -23,7 +23,7 @@
       <span class="donation-eyebrow">Secure UPI payment</span>
       <h2>Scan to pay</h2>
       <p class="donation-payment-amount"></p>
-      <img class="donation-qr" alt="UPI payment QR code">
+      <div class="donation-qr-wrap"><img class="donation-qr" alt="UPI payment QR code"><img class="donation-qr-logo" src="DETAILS/IMG-20261112-WA0004.jpg" alt="MERD Council logo"></div>
       <div class="donation-upi-label">UPI ID</div>
       <code class="donation-upi-id">${upiId}</code>
       <a class="donation-upi-link" href="#">Open in UPI app</a>
@@ -72,7 +72,7 @@
     }
     const formattedAmount = amount.toFixed(2);
     const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${encodeURIComponent(formattedAmount)}&cu=INR`;
-    qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data=${encodeURIComponent(upiUri)}`;
+    qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&ecc=H&data=${encodeURIComponent(upiUri)}`;
     upiLink.href = upiUri;
     paymentAmount.textContent = `Donation amount: ₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
     amountStep.hidden = true;
