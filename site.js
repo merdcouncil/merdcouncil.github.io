@@ -17,6 +17,7 @@ const saveCart = cart => localStorage.setItem('merd-cart', JSON.stringify(cart))
 
 const menu = document.querySelector('[data-menu]');
 if (menu) menu.addEventListener('click', () => document.querySelector('.nav')?.classList.toggle('open'));
+if (!document.querySelector('script[src="donation.js"]')) { const donationScript = document.createElement('script'); donationScript.src = 'donation.js'; document.body.append(donationScript); }
 
 document.querySelectorAll('[data-gallery]').forEach(gallery => gallery.addEventListener('click', event => {
   const image = event.target.closest('img');
