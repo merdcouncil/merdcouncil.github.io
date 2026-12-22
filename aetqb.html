@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AETQB | Anjuman-E-Tartilul Qur’an</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="identity.css">
+  <style>
+    .aetqb-facts-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .aetqb-introduction-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .aetqb-introduction-grid .identity-card h4 { margin:20px 0 10px; color:var(--gold); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+    .aetqb-introduction-grid .identity-card p { margin:0 0 14px; color:var(--muted); line-height:1.75; }
+    .aetqb-introduction-grid .identity-card p:last-child { margin-bottom:0; }
+    .aetqb-yuwys-layout { display:grid; grid-template-columns:minmax(220px,320px) minmax(0,1fr); gap:24px; align-items:center; }
+    .aetqb-yuwys-logo-frame { padding:18px; background:linear-gradient(145deg,#071b3a,#d6a72c); border-radius:18px; box-shadow:0 16px 32px rgba(7,27,58,.16); }
+    .aetqb-yuwys-logo-frame img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border-radius:10px; }
+    .aetqb-premium-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .aetqb-detail-card { padding:28px; background:#fff; border:1px solid rgba(18,32,58,.12); border-top:3px solid var(--gold); box-shadow:0 14px 28px rgba(7,27,58,.06); }
+    .aetqb-detail-card h3 { margin:10px 0 12px; color:var(--navy); font:500 28px/1.12 var(--serif); }
+    .aetqb-detail-card p { margin:0; color:var(--muted); line-height:1.8; }
+    .aetqb-detail-card .bengali { margin-top:16px; padding-top:15px; border-top:1px solid var(--line); font-family:var(--sans); }
+    .aetqb-list { display:grid; gap:10px; margin:16px 0 0; padding:0; list-style:none; counter-reset:aetqb-item; }
+    .aetqb-list li { position:relative; padding:12px 14px 12px 46px; color:var(--muted); line-height:1.65; background:#fbf8f1; border-left:2px solid var(--gold); }
+    .aetqb-list li::before { counter-increment:aetqb-item; content:counter(aetqb-item, decimal-leading-zero); position:absolute; left:14px; top:13px; color:var(--gold); font-size:11px; font-weight:700; letter-spacing:.08em; }
+    .aetqb-values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .aetqb-value-card { padding:22px; background:#fff; border:1px solid rgba(18,32,58,.12); border-left:3px solid var(--gold); box-shadow:0 10px 22px rgba(7,27,58,.05); }
+    .aetqb-value-card strong { display:block; color:var(--navy); font:500 21px/1.25 var(--serif); }
+    .aetqb-value-card p { margin:8px 0 0; color:var(--muted); line-height:1.65; }
+    .aetqb-motto-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr); gap:16px; align-items:stretch; }
+    .aetqb-motto-card { padding:32px; background:linear-gradient(135deg,#071b3a,#173c6a); color:#fff; box-shadow:0 16px 32px rgba(7,27,58,.16); }
+    .aetqb-motto-card blockquote { margin:16px 0 0; color:#fff; font:500 clamp(25px,3vw,38px)/1.2 var(--serif); }
+    .aetqb-motto-card .bengali { margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); color:#e5edf8; line-height:1.8; }
+    .aetqb-founder-card { display:flex; flex-direction:column; justify-content:center; padding:28px; background:#f5ead2; border:1px solid rgba(18,32,58,.12); }
+    .aetqb-founder-card h3 { margin:12px 0 8px; color:var(--navy); font:500 29px/1.12 var(--serif); }
+    .aetqb-founder-card p { margin:0; color:var(--muted); line-height:1.7; }
+    .aetqb-address-card { max-width:900px; padding:30px; background:#fff; border-left:4px solid var(--gold); box-shadow:0 12px 26px rgba(7,27,58,.07); }
+    .aetqb-address-card h3 { margin:9px 0 10px; color:var(--navy); font:500 30px/1.1 var(--serif); }
+    .aetqb-address-card p { margin:0; color:var(--muted); line-height:1.7; }
+    .aetqb-address-card .bengali { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+    @media(max-width:760px){.aetqb-facts-grid{grid-template-columns:1fr 1fr}.aetqb-introduction-grid,.aetqb-yuwys-layout,.aetqb-premium-grid,.aetqb-motto-grid{grid-template-columns:1fr}.aetqb-values-grid{grid-template-columns:1fr 1fr}.aetqb-yuwys-logo-frame{max-width:280px;margin:auto}.aetqb-address-card{padding:22px}.aetqb-address-card h3{font-size:26px}}
+    @media(max-width:520px){.aetqb-values-grid{grid-template-columns:1fr}.aetqb-motto-card,.aetqb-founder-card,.aetqb-detail-card{padding:22px}}
+    @media(max-width:520px){.aetqb-facts-grid{grid-template-columns:1fr}.aetqb-emblem{width:92px;height:92px}.aetqb-emblem strong{font-size:21px}}
+  </style>
+</head>
+<body class="identity-page aetqb-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a>
+    <button class="menu" data-menu>Menu</button>
+    <nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a href="publications.html">Publications</a><a href="mlra.html">MLRA</a><a href="ahigu.html">AHIGU</a><a class="active" href="aetqb.html">AETQB</a><a href="contact.html">Contact Us</a></nav>
+    <a class="button small" href="contact.html">Contact</a>
+  </header>
+  <nav class="identity-submenu" aria-label="AETQB page sections">
+    <a href="#overview">Overview</a>
+    <a href="#introduction">Introduction</a>
+    <a href="#vision">Vision</a>
+    <a href="#mission">Mission</a>
+    <a href="#values">Values</a>
+    <a href="#motto">Motto</a>
+    <a href="#yuwys">YUWYS Club</a>
+    <a href="#registration">Registration</a>
+    <a href="#address">Registered address</a>
+    <a href="#ngo">NGO profile</a>
+    <a class="donate-link" href="#donate" data-donation-trigger aria-label="Open donation popup">Donate</a>
+  </nav>
+  <main>
+    <section class="identity-hero aetqb-hero" id="overview">
+      <div class="aetqb-emblem" aria-label="AETQB emblem"><span>QUR’AN</span><strong>AETQB</strong></div>
+      <span class="eyebrow">AETQB · Registered Society</span>
+      <h1>Anjuman-E-Tartilul Qur’an.</h1>
+      <p>Karimganj, Assam, India</p>
+      <span class="identity-code">AETQB</span>
+    </section>
+    <section class="identity-section" id="introduction">
+      <div class="identity-section-head"><div><span class="identity-label">01 / Institutional introduction</span><h2>Founded for Qur’an-centred development.</h2></div><p lang="bn">প্রতিষ্ঠানের পরিচিতি</p></div>
+      <div class="aetqb-introduction-grid">
+        <article class="identity-card" lang="bn"><span class="identity-label">প্রতিষ্ঠা</span><h3>৭ জুলাই ২০১৮</h3><h4>প্রতিষ্ঠানের পরিচিতি</h4><p>আঞ্জুমানে তারতীলুল কুরআন একটি ধর্মীয়, শিক্ষামূলক, সামাজিক ও কুরআনভিত্তিক উন্নয়নমূলক প্রতিষ্ঠান। পবিত্র আল-কুরআনের বিশুদ্ধ তিলাওয়াত, তাজবিদ শিক্ষা, ইসলামী জ্ঞানচর্চা, নৈতিক মূল্যবোধের বিকাশ এবং সমাজে কুরআনের শিক্ষার প্রসার ঘটানোর মহান উদ্দেশ্য নিয়ে প্রতিষ্ঠানটি প্রতিষ্ঠিত হয়।</p><p>প্রতিষ্ঠানটি শিক্ষা, ধর্মীয় সচেতনতা, সামাজিক কল্যাণ এবং মানবিক মূল্যবোধ প্রতিষ্ঠায় কাজ করতে প্রতিশ্রুতিবদ্ধ।</p></article>
+        <article class="identity-card"><span class="identity-label">Established</span><h3>7 July 2018</h3><h4>Institutional introduction</h4><p>Anjuman-E-Tartilul Qur’an is a religious, educational, social and Qur’an-centred development institution. It was established to promote accurate recitation of the Holy Qur’an, Tajweed education, Islamic learning, ethical values and the wider teaching of the Qur’an in society.</p><p>The institution is committed to education, religious awareness, social welfare and the advancement of humane values.</p></article>
+      </div>
+    </section>
+    <section class="identity-section" id="vision">
+      <div class="identity-section-head"><div><span class="identity-label">02 / Vision</span><h2>A Qur&rsquo;an-led future for every generation.</h2></div><p lang="bn">প্রতিষ্ঠানের লক্ষ্য ও দীর্ঘমেয়াদি প্রাতিষ্ঠানিক ভাবনা</p></div>
+      <div class="aetqb-premium-grid">
+        <article class="aetqb-detail-card"><span class="identity-label">The founding idea</span><h3>Founded to awaken a love for Qur&rsquo;anic learning.</h3><p>The founding idea was to create interest in Qur&rsquo;anic education among people from every section of society, illuminate the new generation with the light of the Qur&rsquo;an, and build a collective role in religious and social development.</p><p class="bengali" lang="bn">প্রতিষ্ঠার মূল ভাবনা ছিল সমাজের সর্বস্তরের মানুষের মধ্যে কুরআন শিক্ষার প্রতি আগ্রহ সৃষ্টি করা, নতুন প্রজন্মকে কুরআনের আলোয় আলোকিত করা এবং ধর্মীয় ও সামাজিক উন্নয়নে সম্মিলিত ভূমিকা পালন করা।</p></article>
+        <article class="aetqb-detail-card"><span class="identity-label">Organisational development</span><h3>A structured commitment to service.</h3><p>Over time, the institution developed an organisational structure through a managing committee and began initiatives to realise its own goals and objectives.</p><p class="bengali" lang="bn">পরবর্তীকালে প্রতিষ্ঠানটি একটি পরিচালনা কমিটির মাধ্যমে সাংগঠনিক কাঠামো গড়ে তোলে এবং নিজস্ব লক্ষ্য ও উদ্দেশ্য বাস্তবায়নে কার্যক্রম পরিচালনার উদ্যোগ গ্রহণ করে।</p></article>
+      </div>
+      <div class="aetqb-detail-card" style="margin-top:16px"><span class="identity-label">Vision / প্রতিষ্ঠানের লক্ষ্য</span><h3>Guidance, knowledge, ethics and community welfare.</h3><ul class="aetqb-list"><li>Promote accurate recitation and Tartil of the Holy Qur&rsquo;an.<br><span lang="bn">পবিত্র আল-কুরআনের বিশুদ্ধ তিলাওয়াত ও তারতীলের প্রসার ঘটানো।</span></li><li>Create an environment for Qur&rsquo;an- and Sahih Sunnah-based Islamic learning.<br><span lang="bn">সমাজে কুরআন ও সহিহ সুন্নাহভিত্তিক ইসলামী জ্ঞানচর্চার পরিবেশ সৃষ্টি করা।</span></li><li>Build religious education, ethics and humane values among the new generation.<br><span lang="bn">নতুন প্রজন্মের মধ্যে ধর্মীয় শিক্ষা, নৈতিকতা ও মানবিক মূল্যবোধ গড়ে তোলা।</span></li><li>Contribute to an educated, aware, ideal and ethical society.<br><span lang="bn">শিক্ষিত, সচেতন, আদর্শবান ও নৈতিকতাসম্পন্ন সমাজ গঠনে ভূমিকা রাখা।</span></li><li>Support religious and social harmony, cooperation and human welfare.<br><span lang="bn">ধর্মীয় ও সামাজিক সম্প্রীতি, সহযোগিতা এবং মানবকল্যাণে অবদান রাখা।</span></li></ul></div>
+    </section>
+    <section class="identity-section dark" id="mission">
+      <div class="identity-section-head"><div><span class="identity-label">03 / Mission &amp; objectives</span><h2>Learning that becomes service.</h2></div><p lang="bn">প্রতিষ্ঠানের উদ্দেশ্য ও কার্যক্রম</p></div>
+      <div class="aetqb-detail-card"><span class="identity-label">Mission &amp; Objectives / মিশন ও উদ্দেশ্য</span><h3>Practical programmes for Qur&rsquo;anic learning and community development.</h3><ul class="aetqb-list"><li>Arrange Qur&rsquo;an education and Tajweed training for children, adolescents and adults.<br><span lang="bn">শিশু, কিশোর ও প্রাপ্তবয়স্কদের জন্য কুরআন শিক্ষা ও তাজবিদ প্রশিক্ষণের ব্যবস্থা করা।</span></li><li>Organise educational programmes on Qur&rsquo;an recitation, Hifz, Qira&rsquo;at and Islamic knowledge.<br><span lang="bn">কুরআন তিলাওয়াত, হিফজ, কিরাআত ও ইসলামী জ্ঞানবিষয়ক শিক্ষামূলক কর্মসূচি আয়োজন করা।</span></li><li>Arrange Qur&rsquo;an recitation and Islamic cultural competitions.<br><span lang="bn">কুরআন তিলাওয়াত ও ইসলামী সাংস্কৃতিক প্রতিযোগিতার আয়োজন করা।</span></li><li>Conduct talks, seminars and training workshops on Islamic education, ideals and ethics.<br><span lang="bn">ইসলামী শিক্ষা, আদর্শ ও নৈতিকতা বিষয়ে আলোচনা সভা, সেমিনার ও প্রশিক্ষণ কর্মশালা পরিচালনা করা।</span></li><li>Work collaboratively with mosques, madrasas and other religious educational institutions.<br><span lang="bn">মসজিদ, মাদ্রাসা ও অন্যান্য ধর্মীয় শিক্ষাপ্রতিষ্ঠানের সঙ্গে সহযোগিতামূলক কার্যক্রম পরিচালনা করা।</span></li><li>Take social initiatives for vulnerable, poor and disadvantaged people.<br><span lang="bn">অসহায়, দরিদ্র ও সুবিধাবঞ্চিত মানুষের কল্যাণে সামাজিক উদ্যোগ গ্রহণ করা।</span></li><li>Encourage young people towards ethics, discipline and community service.<br><span lang="bn">যুবসমাজকে নৈতিকতা, শৃঙ্খলা ও সমাজসেবামূলক কাজে উৎসাহিত করা।</span></li><li>Publish and distribute books, booklets and learning resources on the Qur&rsquo;an and Islamic education.<br><span lang="bn">কুরআন ও ইসলামী শিক্ষাসংক্রান্ত বই, পুস্তিকা ও শিক্ষামূলক উপকরণ প্রকাশ ও বিতরণে উদ্যোগ নেওয়া।</span></li><li>Increase religious, ethical and educational awareness in society.<br><span lang="bn">সমাজে ধর্মীয়, নৈতিক ও শিক্ষামূলক সচেতনতা বৃদ্ধি।</span></li><li>Organise annual religious and educational programmes.<br><span lang="bn">বার্ষিক ধর্মীয় ও শিক্ষামূলক অনুষ্ঠান আয়োজন।</span></li></ul></div>
+    </section>
+    <section class="identity-section" id="values">
+      <div class="identity-section-head"><div><span class="identity-label">04 / Institutional values</span><h2>Principles that guide the institution.</h2></div><p lang="bn">প্রাতিষ্ঠানিক মূল্যবোধ</p></div>
+      <div class="aetqb-values-grid"><article class="aetqb-value-card"><strong>Qur&rsquo;an &amp; Sahih Sunnah</strong><p lang="bn">কুরআন ও সহিহ সুন্নাহর অনুসরণ।</p></article><article class="aetqb-value-card"><strong>Pure knowledge</strong><p lang="bn">বিশুদ্ধ জ্ঞানচর্চা ও শিক্ষার প্রসার।</p></article><article class="aetqb-value-card"><strong>Integrity &amp; accountability</strong><p lang="bn">সততা, আমানতদারিতা ও জবাবদিহি।</p></article><article class="aetqb-value-card"><strong>Humanity &amp; responsibility</strong><p lang="bn">মানবিকতা ও সামাজিক দায়বদ্ধতা।</p></article><article class="aetqb-value-card"><strong>Unity &amp; cooperation</strong><p lang="bn">পারস্পরিক সহযোগিতা ও ঐক্য।</p></article><article class="aetqb-value-card"><strong>Discipline &amp; transparency</strong><p lang="bn">শৃঙ্খলা, স্বচ্ছতা ও সাংগঠনিক দায়িত্বশীলতা।</p></article></div>
+    </section>
+    <section class="identity-section" id="motto">
+      <div class="identity-section-head"><div><span class="identity-label">05 / Institutional motto</span><h2>Our guidance. Our strength. Our commitment.</h2></div><p lang="bn">প্রতিষ্ঠানের মূলমন্ত্র ও প্রতিষ্ঠাতা</p></div>
+      <div class="aetqb-motto-grid"><article class="aetqb-motto-card"><span class="identity-label">Institutional Motto</span><blockquote>&ldquo;The Qur&rsquo;an: Our Guidance, Knowledge: Our Strength, Service: Our Commitment.&rdquo;</blockquote><p class="bengali" lang="bn">&ldquo;আল-কুরআন আমাদের পথনির্দেশ, জ্ঞান আমাদের শক্তি এবং মানবসেবা আমাদের অঙ্গীকার।&rdquo;</p></article><article class="aetqb-founder-card"><span class="identity-label">Founder / প্রতিষ্ঠাতা</span><h3>A. K. M. Kamil Hussain Talukder Al-Imdadi</h3><p lang="bn">প্রতিষ্ঠাতা এ কে এম কামিল হোসাইন তালুকদার আল ইমদাদী</p></article></div>
+    </section>
+    <section class="identity-section aetqb-yuwys-section" id="yuwys">
+      <div class="identity-section-head"><div><span class="identity-label">02 / Provided youth identity</span><h2>Youth Unity Welfare &amp; Young Stars Club.</h2></div><p>Logo provided for display inside the Anjuman institutional profile.</p></div>
+      <div class="aetqb-yuwys-layout"><div class="aetqb-yuwys-logo-frame"><img src="DETAILS/aetqb/yuwys-club-logo.jpeg" alt="Youth Unity Welfare and Young Stars Club logo"></div><div class="identity-card"><span class="identity-label">YUWYS Club</span><h3>Youth Unity Welfare &amp; Young Stars Club</h3><p lang="bn">যুব ঐক্য কল্যাণ ও তরুণ তারকা ক্লাব</p><p>The provided logo is presented as a distinct youth-welfare identity within this institutional page.</p><p class="bengali" lang="bn">প্রদত্ত লোগোটিকে এই প্রাতিষ্ঠানিক পৃষ্ঠায় একটি স্বতন্ত্র যুবকল্যাণমূলক পরিচয় হিসেবে প্রদর্শন করা হলো।</p></div></div>
+    </section>
+    <section class="identity-section">
+      <div class="identity-section-head"><div><span class="identity-label">02 / Official identity</span><h2>Anjuman-E-Tartilul Qur’an.</h2></div><p>Education, religious, social and community development organisation.</p></div>
+      <div class="identity-grid">
+        <article class="identity-card"><span class="identity-label">Official English name</span><h3>Anjuman-E-Tartilul Quran Managing Committee</h3><p>Anjuman-E-Tartilul Qur’an is a registered society working from Karimganj, Assam, India.</p></article>
+        <article class="identity-card" lang="bn"><span class="identity-label">বাংলা নাম</span><h3>আঞ্জুমানে তারতীলুল কুরআন পরিচালনা কমিটি</h3><p>কারিমগঞ্জ, আসাম, ভারতের একটি নিবন্ধিত সমাজকল্যাণমূলক সংগঠন।</p></article>
+      </div>
+    </section>
+    <section class="identity-section dark" id="registration">
+      <div class="identity-section-head"><div><span class="identity-label">03 / Registration details</span><h2>Registered and publicly listed.</h2></div><p>Official registration information supplied for the institutional profile.</p></div>
+      <div class="aetqb-facts-grid">
+        <article class="identity-card"><span class="identity-label">Registration number</span><h3>RS/KARIM/258/K/09</h3><p>Society registration reference.</p></article>
+        <article class="identity-card"><span class="identity-label">Registration date</span><h3>25 October 2019</h3><p>Official registration date.</p></article>
+        <article class="identity-card"><span class="identity-label">Location</span><h3>Singaria Bazar</h3><p>Nilambazar, Karimganj, Assam.</p></article>
+        <article class="identity-card"><span class="identity-label">PIN</span><h3>788719</h3><p>Registered locality PIN code.</p></article>
+      </div>
+    </section>
+    <section class="identity-section" id="address">
+      <div class="identity-section-head"><div><span class="identity-label">04 / Registered address</span><h2>Registered principal office.</h2></div><p lang="bn">নিবন্ধিত প্রধান কার্যালয়</p></div>
+      <div class="aetqb-address-card"><span class="identity-label">Publicly listed address</span><h3>61, Momotaj Manzil</h3><p>Village: Singaria, P.O.: Singaria Bazar, P.S.: Nilambazar, District: Karimganj, Assam – 788719.</p><p class="bengali" lang="bn">গ্রাম: সিঙ্গারিয়া, ডাকঘর: সিঙ্গারিয়া বাজার, থানা: নিলামবাজার, জেলা: কারিমগঞ্জ, আসাম – ৭৮৮৭১৯।</p></div>
+    </section>
+    <section class="identity-section gold" id="ngo">
+      <div class="identity-section-head"><div><span class="identity-label">05 / NGO profile</span><h2>An institution rooted in community.</h2></div><p lang="bn">শিক্ষা, ধর্মীয়, সামাজিক ও সম্প্রদায়ভিত্তিক উন্নয়নমূলক সংগঠন</p></div>
+      <div class="identity-grid"><article class="identity-name-card"><span class="identity-label">Institution type</span><strong>Registered Society · NGO</strong><p>Official Name: Anjuman-E-Tartilul Quran Managing Committee.</p></article><article class="identity-name-card" lang="bn"><span class="identity-label">প্রাতিষ্ঠানিক পরিচিতি</span><strong>নিবন্ধিত সোসাইটি · NGO</strong><p>আঞ্জুমানে তারতীলুল কুরআন পরিচালনা কমিটি — কারিমগঞ্জ, আসাম।</p></article></div>
+    </section>
+    <section class="donation-section" id="donate"><div class="donation-panel"><div><span class="identity-label">Support Anjuman</span><h2>Support the Anjuman’s work.</h2><p>Your contribution can support Qur’an education, community programmes and social development initiatives.</p></div><a class="button donation-button" href="#donate" data-donation-trigger>Donate</a></div></section>
+  </main>
+  <footer class="footer"><span>© Anjuman-E-Tartilul Qur’an · AETQB</span><a href="index.html">Back to institutional identities →</a></footer>
+  <script src="site.js"></script>
+</body>
+</html>

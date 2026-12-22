@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AHIGU | Al-Hikmah Wa Al-‘Ilm Global University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="identity.css">
+  <style>
+    .ahigu-programme-intro { max-width:760px; margin:0 0 28px; color:var(--muted); line-height:1.8; }
+    .ahigu-programme-intro strong { color:var(--navy); }
+    .ahigu-faculty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .ahigu-faculty-card { padding:26px; background:#fff; border:1px solid rgba(18,32,58,.12); border-top:3px solid var(--gold); box-shadow:0 14px 28px rgba(7,27,58,.06); }
+    .ahigu-faculty-card.featured { background:linear-gradient(145deg,#071b3a,#173c6a); border-color:rgba(241,207,105,.42); box-shadow:0 16px 32px rgba(7,27,58,.16); }
+    .ahigu-faculty-card h3 { margin:10px 0 7px; color:var(--navy); font:500 29px/1.12 var(--serif); }
+    .ahigu-faculty-card.featured h3 { color:#fff; }
+    .ahigu-faculty-card > p { margin:0 0 18px; color:var(--muted); line-height:1.7; }
+    .ahigu-faculty-card.featured > p { color:#dbe5f3; }
+    .ahigu-course-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+    .ahigu-course-list li { min-height:58px; padding:11px 12px; background:#fbf8f1; border:1px solid rgba(18,32,58,.09); color:var(--navy); font-size:13px; line-height:1.35; }
+    .ahigu-course-list li::before { content:'↗'; margin-right:7px; color:var(--gold); font-weight:700; }
+    .ahigu-course-list .course-bn { display:block; margin-top:4px; color:var(--muted); font-family:var(--sans); font-size:11px; line-height:1.45; }
+    .ahigu-faculty-card.featured .ahigu-course-list li { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#fff; }
+    .ahigu-faculty-card.featured .ahigu-course-list .course-bn { color:#dbe5f3; }
+    .ahigu-learning-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .ahigu-learning-card { padding:23px; background:#102c55; border:1px solid rgba(255,255,255,.16); }
+    .ahigu-learning-card span { color:var(--gold2); font-size:23px; }
+    .ahigu-learning-card h3 { margin:14px 0 8px; color:#fff; font:500 22px/1.15 var(--serif); }
+    .ahigu-learning-card p { margin:0; color:#c7d0df; font-size:13px; line-height:1.7; }
+    .ahigu-learning-note { margin-top:18px; padding:16px 18px; border-left:3px solid var(--gold2); background:rgba(255,255,255,.07); color:#dbe5f3; line-height:1.7; }
+    .ahigu-admission-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); gap:16px; align-items:stretch; }
+    .ahigu-admission-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .ahigu-admission-step { padding:22px; background:#fff; border:1px solid rgba(18,32,58,.12); box-shadow:0 10px 22px rgba(7,27,58,.05); }
+    .ahigu-admission-step b { display:grid; place-items:center; width:32px; height:32px; margin-bottom:16px; border-radius:50%; background:var(--navy); color:var(--gold2); font-size:12px; }
+    .ahigu-admission-step h3 { margin:0 0 8px; color:var(--navy); font:500 21px/1.2 var(--serif); }
+    .ahigu-admission-step p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .ahigu-admission-panel { display:flex; flex-direction:column; justify-content:center; padding:30px; background:linear-gradient(145deg,#071b3a,#173c6a); color:#fff; box-shadow:0 16px 32px rgba(7,27,58,.16); }
+    .ahigu-admission-panel h3 { margin:12px 0 10px; color:#fff; font:500 32px/1.12 var(--serif); }
+    .ahigu-admission-panel p { margin:0 0 22px; color:#dbe5f3; line-height:1.7; }
+    .ahigu-admission-panel .button { align-self:flex-start; }
+    @media(max-width:900px){.ahigu-learning-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){.ahigu-faculty-grid,.ahigu-admission-grid{grid-template-columns:1fr}.ahigu-course-list,.ahigu-admission-steps{grid-template-columns:1fr}.ahigu-learning-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.ahigu-learning-grid{grid-template-columns:1fr}.ahigu-faculty-card,.ahigu-admission-panel{padding:22px}}
+  </style>
+</head>
+<body class="identity-page ahigu-page">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">MERD</span><span><strong>MERD Council</strong><small>Education · Research · Publication</small></span></a>
+    <button class="menu" data-menu>Menu</button>
+    <nav class="nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a href="publications.html">Publications</a><a href="mlra.html">MLRA</a><a class="active" href="ahigu.html">AHIGU</a><a href="aetqb.html">AETQB</a><a href="contact.html">Contact Us</a></nav>
+    <a class="button small" href="contact.html">Contact</a>
+  </header>
+  <nav class="entity-switcher" id="explore" aria-label="Explore MERD institutional identities">
+    <a href="mlra.html"><strong>MLRA</strong><span>Literature and Research</span></a>
+    <a class="active" href="ahigu.html"><strong>AHIGU</strong><span>Global University</span></a>
+    <a href="aquanova.html"><strong>AQUANOVA</strong><span>Specialized Fisheries Unit</span></a>
+  </nav>
+  <nav class="identity-submenu" aria-label="AHIGU page sections">
+    <a href="#motto">Motto</a>
+    <a href="#vision">Vision</a>
+    <a href="#programmes">Courses</a>
+    <a href="#online-learning">Online learning</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#legal">Legal status</a>
+    <a href="#identity">Official identity</a>
+    <a href="#ilmora">ILMORA</a>
+    <a class="donate-link" href="#donate" data-donation-trigger aria-label="Open donation popup">Donate</a>
+  </nav>
+  <main>
+    <section class="identity-hero">
+      <span class="eyebrow">AHIGU · Proposed University</span>
+      <h1>Al-Hikmah Wa Al-‘Ilm Global University.</h1>
+      <p>Inspiring Wisdom, Advancing Knowledge, Transforming Humanity.</p>
+      <p class="hero-bengali" lang="bn">প্রজ্ঞার অনুপ্রেরণা, জ্ঞানের অগ্রযাত্রা, মানবতার রূপান্তর।</p>
+      <span class="identity-code">AHIGU</span>
+    </section>
+
+    <section class="identity-section" id="motto">
+      <div class="identity-section-head"><div><span class="identity-label">11 / University motto &amp; philosophy</span><h2>Wisdom with purpose.</h2></div><p lang="bn">বিশ্ববিদ্যালয়ের মূলমন্ত্র ও প্রাতিষ্ঠানিক আদর্শ</p></div>
+      <div class="identity-grid ahigu-motto-grid">
+        <article class="identity-card"><span class="identity-label">Primary motto</span><h3>Knowledge Beyond Boundaries, Excellence Without Limits.</h3><p class="bengali" lang="bn">সীমার ঊর্ধ্বে জ্ঞান, উৎকর্ষে অসীম সম্ভাবনা।</p></article>
+        <article class="identity-card"><span class="identity-label">Alternative motto</span><h3>Wisdom for Humanity, Knowledge for the Future.</h3><p class="bengali" lang="bn">মানবতার জন্য প্রজ্ঞা, ভবিষ্যতের জন্য জ্ঞান।</p></article>
+        <article class="identity-card"><span class="identity-label">Institutional philosophy</span><p>To build a knowledge-based and responsible society through the integration of knowledge, wisdom, ethics, research, human values and modern education.</p><p class="bengali" lang="bn">জ্ঞান, প্রজ্ঞা, নৈতিকতা, গবেষণা, মানবিক মূল্যবোধ এবং আধুনিক শিক্ষার সমন্বয়ে একটি জ্ঞানভিত্তিক ও দায়িত্বশীল সমাজ গঠন।</p></article>
+      </div>
+    </section>
+
+    <section class="identity-section dark" id="vision">
+      <div class="identity-section-head"><div><span class="identity-label">14 / Final institutional vision</span><h2>Wisdom, knowledge, research and human development.</h2></div><p lang="bn">চূড়ান্ত প্রাতিষ্ঠানিক লক্ষ্য ও পরিচয়</p></div>
+      <div class="identity-grid">
+        <article class="identity-card"><span class="identity-label">English vision</span><h3>Knowledge Beyond Boundaries, Excellence Without Limits.</h3><p>The long-term vision of AL-HIKMAH WA AL-‘ILM GLOBAL UNIVERSITY (AHIGU) is to develop a multidisciplinary centre of higher education and research integrating Islamic knowledge, modern education, science and technology, humanities, social development and international research.</p><p>The institutional initiative of MERD Council, the academic foundation of MERD Literacy &amp; Research Academy (MLRA) and the independent international brand identity of ILMORA will serve as the principal pillars for the phased implementation of this vision.</p></article>
+        <article class="identity-card" lang="bn"><span class="identity-label">বাংলা অনুবাদ</span><h3>সীমার ঊর্ধ্বে জ্ঞান, উৎকর্ষে অসীম সম্ভাবনা।</h3><p>AL-HIKMAH WA AL-‘ILM GLOBAL UNIVERSITY (AHIGU)-এর দীর্ঘমেয়াদি লক্ষ্য হলো ইসলামী জ্ঞান, আধুনিক শিক্ষা, বিজ্ঞান ও প্রযুক্তি, মানবিক বিদ্যা, সামাজিক উন্নয়ন এবং আন্তর্জাতিক গবেষণার সমন্বয়ে একটি বহুমুখী উচ্চশিক্ষা ও গবেষণাকেন্দ্র গড়ে তোলা।</p><p>MERD Council-এর প্রাতিষ্ঠানিক উদ্যোগ, MERD Literacy &amp; Research Academy (MLRA)-এর একাডেমিক ভিত্তি এবং ILMORA-র স্বতন্ত্র আন্তর্জাতিক ব্র্যান্ড পরিচয়কে কেন্দ্র করে পর্যায়ক্রমে এই পরিকল্পনা বাস্তবায়ন করা হবে।</p></article>
+      </div>
+    </section>
+
+    <section class="identity-section" id="programmes">
+      <div class="identity-section-head"><div><span class="identity-label">06 / Proposed academic programmes</span><h2>Choose a discipline. Build a direction.</h2></div><p lang="bn">প্রস্তাবিত অনুষদ ও একাডেমিক বিষয়সমূহ</p></div>
+      <p class="ahigu-programme-intro">Explore the proposed academic framework of AHIGU. Each faculty is organised around a clear subject pathway, with Qur&rsquo;anic learning, humanities, education, technology, sustainability and research at its core. <strong>These are proposed programmes and final availability will depend on institutional development and applicable approvals.</strong></p>
+      <div class="ahigu-faculty-grid">
+        <article class="ahigu-faculty-card featured"><span class="identity-label">Faculty 01 / Islamic studies</span><h3>Faculty of Islamic Studies</h3><p lang="bn">ইসলামী শিক্ষা অনুষদ</p><ul class="ahigu-course-list"><li>Qur&rsquo;anic Studies<span class="course-bn" lang="bn">কুরআনবিষয়ক অধ্যয়ন</span></li><li>Qur&rsquo;anic Phonetics<span class="course-bn" lang="bn">কুরআনিক ধ্বনিবিজ্ঞান</span></li><li>Hadith Studies<span class="course-bn" lang="bn">হাদিসবিষয়ক অধ্যয়ন</span></li><li>Tafsir<span class="course-bn" lang="bn">কুরআনের তাফসির ও ব্যাখ্যা</span></li><li>Fiqh<span class="course-bn" lang="bn">ইসলামী আইনশাস্ত্র</span></li><li>Usul al-Fiqh<span class="course-bn" lang="bn">ইসলামী আইনশাস্ত্রের মূলনীতি</span></li><li>Aqidah<span class="course-bn" lang="bn">ইসলামী আকিদা</span></li><li>Islamic History &amp; Civilization<span class="course-bn" lang="bn">ইসলামের ইতিহাস ও সভ্যতা</span></li><li>Islamic Philosophy<span class="course-bn" lang="bn">ইসলামী দর্শন</span></li><li>Comparative Islamic Thought<span class="course-bn" lang="bn">তুলনামূলক ইসলামী চিন্তাধারা</span></li></ul></article>
+        <article class="ahigu-faculty-card"><span class="identity-label">Faculty 02 / Arts &amp; humanities</span><h3>Faculty of Arts &amp; Humanities</h3><p lang="bn">কলা ও মানবিক বিদ্যা অনুষদ</p><ul class="ahigu-course-list"><li>Arabic Language &amp; Literature<span class="course-bn" lang="bn">আরবি ভাষা ও সাহিত্য</span></li><li>Urdu Language &amp; Literature<span class="course-bn" lang="bn">উর্দু ভাষা ও সাহিত্য</span></li><li>Bengali Language &amp; Literature<span class="course-bn" lang="bn">বাংলা ভাষা ও সাহিত্য</span></li><li>English Language &amp; Literature<span class="course-bn" lang="bn">ইংরেজি ভাষা ও সাহিত্য</span></li><li>Linguistics<span class="course-bn" lang="bn">ভাষাবিজ্ঞান</span></li><li>Comparative Literature<span class="course-bn" lang="bn">তুলনামূলক সাহিত্য</span></li><li>History &amp; Civilization<span class="course-bn" lang="bn">ইতিহাস ও সভ্যতা</span></li><li>Philosophy<span class="course-bn" lang="bn">দর্শনশাস্ত্র</span></li></ul></article>
+        <article class="ahigu-faculty-card"><span class="identity-label">Faculty 03 / Education &amp; social development</span><h3>Faculty of Education &amp; Social Development</h3><p lang="bn">শিক্ষা ও সামাজিক উন্নয়ন অনুষদ</p><ul class="ahigu-course-list"><li>Educational Studies<span class="course-bn" lang="bn">শিক্ষাবিষয়ক অধ্যয়ন</span></li><li>Teacher Education<span class="course-bn" lang="bn">শিক্ষক শিক্ষা</span></li><li>Educational Management<span class="course-bn" lang="bn">শিক্ষা ব্যবস্থাপনা</span></li><li>Sociology<span class="course-bn" lang="bn">সমাজবিজ্ঞান</span></li><li>Social Work<span class="course-bn" lang="bn">সমাজকর্ম</span></li><li>Human Development<span class="course-bn" lang="bn">মানবিক বিকাশ</span></li><li>Community Development<span class="course-bn" lang="bn">সমাজভিত্তিক উন্নয়ন</span></li></ul></article>
+        <article class="ahigu-faculty-card"><span class="identity-label">Faculty 04 / Science &amp; technology</span><h3>Faculty of Science &amp; Technology</h3><p lang="bn">বিজ্ঞান ও প্রযুক্তি অনুষদ</p><ul class="ahigu-course-list"><li>Computer Science<span class="course-bn" lang="bn">কম্পিউটার বিজ্ঞান</span></li><li>Information Technology<span class="course-bn" lang="bn">তথ্যপ্রযুক্তি</span></li><li>Artificial Intelligence<span class="course-bn" lang="bn">কৃত্রিম বুদ্ধিমত্তা</span></li><li>Data Science<span class="course-bn" lang="bn">তথ্যবিজ্ঞান</span></li><li>Digital Innovation<span class="course-bn" lang="bn">ডিজিটাল উদ্ভাবন</span></li><li>Applied Sciences<span class="course-bn" lang="bn">ফলিত বিজ্ঞান</span></li><li>Information &amp; Communication Technology<span class="course-bn" lang="bn">তথ্য ও যোগাযোগ প্রযুক্তি</span></li></ul></article>
+        <article class="ahigu-faculty-card"><span class="identity-label">Faculty 05 / Agriculture, fisheries &amp; environment</span><h3>Faculty of Agriculture, Fisheries &amp; Environmental Studies</h3><p lang="bn">কৃষি, মৎস্য ও পরিবেশবিদ্যা অনুষদ</p><ul class="ahigu-course-list"><li>Fisheries<span class="course-bn" lang="bn">মৎস্যবিদ্যা</span></li><li>Agriculture<span class="course-bn" lang="bn">কৃষিবিজ্ঞান</span></li><li>Agricultural Research<span class="course-bn" lang="bn">কৃষিবিষয়ক গবেষণা</span></li><li>Environmental Science<span class="course-bn" lang="bn">পরিবেশবিজ্ঞান</span></li><li>Climate Studies<span class="course-bn" lang="bn">জলবায়ুবিষয়ক অধ্যয়ন</span></li><li>Rural Development<span class="course-bn" lang="bn">গ্রামীণ উন্নয়ন</span></li><li>Sustainable Development<span class="course-bn" lang="bn">টেকসই উন্নয়ন</span></li><li>Natural Resource Management<span class="course-bn" lang="bn">প্রাকৃতিক সম্পদ ব্যবস্থাপনা</span></li></ul></article>
+        <article class="ahigu-faculty-card"><span class="identity-label">Faculty 06 / Research &amp; doctoral studies</span><h3>Faculty of Research &amp; Doctoral Studies</h3><p lang="bn">গবেষণা ও ডক্টরাল অধ্যয়ন অনুষদ</p><ul class="ahigu-course-list"><li>Research Methodology<span class="course-bn" lang="bn">গবেষণা পদ্ধতিবিদ্যা</span></li><li>Advanced Research<span class="course-bn" lang="bn">উচ্চতর গবেষণা</span></li><li>Interdisciplinary Studies<span class="course-bn" lang="bn">আন্তঃবিষয়ক অধ্যয়ন</span></li><li>Scientific Research<span class="course-bn" lang="bn">বৈজ্ঞানিক গবেষণা</span></li><li>Doctoral Research<span class="course-bn" lang="bn">ডক্টরাল পর্যায়ের গবেষণা</span></li><li>Academic Publications<span class="course-bn" lang="bn">একাডেমিক প্রকাশনা</span></li><li>Innovation &amp; Development<span class="course-bn" lang="bn">উদ্ভাবন ও উন্নয়ন</span></li></ul></article>
+      </div>
+    </section>
+
+    <section class="identity-section dark" id="online-learning">
+      <div class="identity-section-head"><div><span class="identity-label">07 / Digital &amp; distance learning</span><h2>Learn from where you are.</h2></div><p lang="bn">অনলাইন ও দূরশিক্ষণ সুবিধা</p></div>
+      <p class="ahigu-programme-intro" style="color:#c7d0df">AHIGU is planned with a flexible learning model so learners can access academic guidance, research resources and learning support beyond a physical campus. The digital learning framework will be introduced progressively in line with applicable laws, regulations and required approvals.</p>
+      <div class="ahigu-learning-grid"><article class="ahigu-learning-card"><span>01</span><h3>Live virtual classes</h3><p>Interactive online sessions with faculty guidance, discussion and question support.</p></article><article class="ahigu-learning-card"><span>02</span><h3>Recorded learning</h3><p>Replayable lectures and structured study material for flexible self-paced learning.</p></article><article class="ahigu-learning-card"><span>03</span><h3>Digital library</h3><p>Curated e-books, journals, research papers and academic resources in one place.</p></article><article class="ahigu-learning-card"><span>04</span><h3>Online assessment</h3><p>Assignments, projects, progress reviews and academic feedback through a digital workflow.</p></article><article class="ahigu-learning-card"><span>05</span><h3>Research seminars</h3><p>Webinars and expert sessions focused on research, publication and innovation.</p></article><article class="ahigu-learning-card"><span>06</span><h3>Student support</h3><p>Academic orientation, counselling and communication support for distance learners.</p></article><article class="ahigu-learning-card"><span>07</span><h3>Flexible access</h3><p>Mobile-friendly learning resources designed around working learners and remote access.</p></article><article class="ahigu-learning-card"><span>08</span><h3>Academic community</h3><p>Opportunities for peer learning, collaboration and responsible knowledge exchange.</p></article></div>
+      <div class="ahigu-learning-note"><strong>Important:</strong> Online and distance learning activities, programme delivery, certificates and degree-awarding pathways will operate only within the applicable legal and regulatory framework.</div>
+    </section>
+
+    <section class="identity-section" id="admissions">
+      <div class="identity-section-head"><div><span class="identity-label">08 / Admission pathway</span><h2>Your academic journey starts with a conversation.</h2></div><p lang="bn">ভর্তি ও একাডেমিক পরামর্শ</p></div>
+      <div class="ahigu-admission-grid"><div class="ahigu-admission-steps"><article class="ahigu-admission-step"><b>01</b><h3>Choose a pathway</h3><p>Select the faculty and subject area that matches your academic interest.</p></article><article class="ahigu-admission-step"><b>02</b><h3>Submit an enquiry</h3><p>Share your preferred course, learning mode and basic academic information.</p></article><article class="ahigu-admission-step"><b>03</b><h3>Academic counselling</h3><p>Receive guidance about eligibility, programme structure and available learning support.</p></article><article class="ahigu-admission-step"><b>04</b><h3>Application review</h3><p>Final admission processes will follow the approved institutional and regulatory framework.</p></article></div><aside class="ahigu-admission-panel"><span class="identity-label">Admissions desk</span><h3>Find the right course for you.</h3><p>Talk to the AHIGU team about proposed disciplines, distance-learning plans and academic pathways.</p><a class="button" href="contact.html">Send an enquiry&nbsp; →</a></aside></div>
+    </section>
+
+    <section class="identity-section" id="legal">
+      <div class="identity-section-head"><div><span class="identity-label">12 / Institutional status &amp; legal disclaimer</span><h2>Responsible development, transparent status.</h2></div><p lang="bn">আইনগত অবস্থান ও গুরুত্বপূর্ণ ঘোষণা</p></div>
+      <div class="legal-box"><span class="identity-label">Final legal position</span><h3>AHIGU is a Proposed University.</h3><p>This document represents a proposed institutional development plan initiated under the vision of MERD Council. It does not constitute legal establishment, university recognition, accreditation or authorisation to award academic degrees.</p><p class="bengali" lang="bn">প্রয়োজনীয় আইনগত স্বীকৃতি ও অনুমোদন অর্জনের পূর্ব পর্যন্ত AHIGU-কে কেবল একটি প্রস্তাবিত বিশ্ববিদ্যালয় (Proposed University) হিসেবে উপস্থাপন করা হবে।</p></div>
+      <div class="identity-grid legal-grid">
+        <article class="identity-card"><span class="identity-label">Governance &amp; compliance</span><p>The proposed institution shall develop its governance structure, academic administration, qualified faculty, infrastructure and quality assurance mechanisms in accordance with applicable laws and regulatory requirements.</p><p class="bengali" lang="bn">প্রযোজ্য আইন ও নিয়ন্ত্রক সংস্থার বিধিবিধান অনুসারে পরিচালন কাঠামো, একাডেমিক প্রশাসন, যোগ্য শিক্ষকবৃন্দ, অবকাঠামো এবং শিক্ষার গুণমান নিশ্চিতকরণ ব্যবস্থা গড়ে তুলতে হবে।</p></article>
+        <article class="identity-card"><span class="identity-label">Regulatory principles</span><p>Degree-awarding authority, private university establishment, online or distance education, university status and international collaborations must comply with applicable Indian and relevant jurisdictional laws.</p><p class="bengali" lang="bn">ডিগ্রি প্রদান, বেসরকারি বিশ্ববিদ্যালয় প্রতিষ্ঠা, অনলাইন বা দূরশিক্ষা, বিশ্ববিদ্যালয় পরিচয় এবং আন্তর্জাতিক সহযোগিতা সংশ্লিষ্ট আইন ও নিয়ন্ত্রক বিধি মেনে পরিচালিত হবে।</p></article>
+      </div>
+      <div class="notice ahigu-legal-note"><strong>Important:</strong> AHIGU must not claim legal university status or award degrees without the necessary authority and approvals. International campuses and foreign academic collaborations must follow the laws of the relevant countries.</div>
+    </section>
+
+    <section class="identity-section dark" id="identity">
+      <div class="identity-section-head"><div><span class="identity-label">13 &amp; 15 / Final institutional identity</span><h2>One vision, three identities.</h2></div><p lang="bn">চূড়ান্ত প্রাতিষ্ঠানিক পরিচয় ও ব্র্যান্ড উপস্থাপনা</p></div>
+      <div class="identity-name-grid">
+        <div class="identity-name-card"><span class="identity-label">Parent organisation</span><strong>MERD Council</strong><p lang="bn">মূল সংস্থা — MERD Council</p></div>
+        <div class="identity-name-card"><span class="identity-label">Initial academic institution</span><strong>MERD Literacy &amp; Research Academy (MLRA)</strong><p lang="bn">প্রাথমিক একাডেমিক প্রতিষ্ঠান — এমইআরডি লিটারারি অ্যান্ড রিসার্চ একাডেমি।</p></div>
+        <div class="identity-name-card"><span class="identity-label">Proposed future university</span><strong>AL-HIKMAH WA AL-‘ILM GLOBAL UNIVERSITY<br>AHIGU</strong><p>Proposed International Multidisciplinary University.</p><p lang="bn">আল-হিকমাহ ওয়াল-ইলম গ্লোবাল ইউনিভার্সিটি — প্রস্তাবিত আন্তর্জাতিক বহুমুখী বিশ্ববিদ্যালয়।</p></div>
+        <div class="identity-name-card"><span class="identity-label">Independent academic brand</span><strong>ILMORA<br>Global Education &amp; Research</strong><p>An Initiative of MERD Council.</p><p lang="bn">MERD Council-এর উদ্যোগে পরিচালিত একটি স্বতন্ত্র আন্তর্জাতিক একাডেমিক ব্র্যান্ড।</p></div>
+        <div class="identity-name-card"><span class="identity-label">Founder-cum-Initiator &amp; Rector</span><strong>A.K.M. Kamil Hussain Talukder Al-Imdadi</strong></div>
+        <div class="identity-name-card"><span class="identity-label">University motto</span><strong>Knowledge Beyond Boundaries, Excellence Without Limits.</strong><p lang="bn">সীমার ঊর্ধ্বে জ্ঞান, উৎকর্ষে অসীম সম্ভাবনা।</p></div>
+      </div>
+    </section>
+
+    <section class="identity-section gold" id="ilmora">
+      <div class="identity-section-head"><div><span class="identity-label">16 / ILMORA · Brand name &amp; meaning</span><h2>Global education &amp; research.</h2></div><p lang="bn">ইলমোরা — বৈশ্বিক শিক্ষা ও গবেষণা।</p></div>
+      <div class="identity-grid">
+        <article class="identity-card"><span class="identity-label">Brand identity</span><h3>ILMORA</h3><p><strong>Brand type:</strong> Independent and Distinctive Academic Brand.</p><p><strong>ILM (عِلْمٌ):</strong> Knowledge or Learning.</p><p><strong>Conceptual meaning:</strong> A New Horizon of Knowledge, Wisdom and Learning.</p><p class="bengali" lang="bn">স্বতন্ত্র ও বৈশিষ্ট্যপূর্ণ একাডেমিক ব্র্যান্ড। জ্ঞান, প্রজ্ঞা ও শিক্ষার এক নতুন দিগন্ত।</p></article>
+        <article class="identity-card"><span class="identity-label">Final brand note</span><h3>ILMORA — Global Education &amp; Research</h3><p>ILMORA is a creative and distinctive brand name intended to represent global education, academic research, intellectual development and international knowledge exchange.</p><p class="bengali" lang="bn">ILMORA একটি সৃজনশীল ও স্বতন্ত্র ব্র্যান্ড-নাম, যা বৈশ্বিক শিক্ষা, একাডেমিক গবেষণা, বুদ্ধিবৃত্তিক বিকাশ এবং আন্তর্জাতিক জ্ঞান বিনিময়ের পরিচয় বহন করবে।</p><p class="identity-arabic" lang="ar" dir="rtl">إِلْمُورَا — التَّعْلِيمُ وَالْبَحْثُ العَالَمِيُّ</p></article>
+      </div>
+    </section>
+
+    <section class="identity-section"><div class="identity-card"><span class="identity-label">Founder-cum-Initiator &amp; Rector</span><h3>A.K.M. Kamil Hussain Talukder Al-Imdadi</h3><p>An Initiative of MERD Council.</p></div></section>
+    <section class="donation-section" id="donate"><div class="donation-panel"><div><span class="identity-label">Support the vision</span><h2>Help build knowledge beyond boundaries.</h2><p>Your contribution supports education, research, publication and long-term institutional development.</p></div><a class="button donation-button" href="#donate" data-donation-trigger>Donate</a></div></section>
+  </main>
+  <footer class="footer"><span>© MERD Council · AHIGU</span><a href="mlra.html">Explore MLRA →</a></footer>
+  <script src="site.js"></script>
+</body>
+</html>
