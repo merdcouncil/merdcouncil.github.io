@@ -11,8 +11,40 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="pages.css" />
     <link rel="stylesheet" href="header.css" />
+    <style>
+      .home-page .catalogue-tools,
+      .home-page .filter-row { display: none !important; }
+      .home-bilingual-detail { align-items: start; }
+      .home-language-block { margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(18,32,58,.12); background: #fff; }
+      .home-language-block span { display: block; margin-bottom: 5px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      .home-language-block p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .home-bengali-block { background: #f5ead2; }
+      .home-bengali-block p { font-family: 'Noto Serif Bengali', 'Noto Sans Bengali', serif; }
+      .identity-switcher { padding: 34px 9vw; background: linear-gradient(115deg, #071b3a, #0d315d); color: #fff; }
+      .identity-switcher-shell { max-width: 760px; margin: 0 auto; text-align: center; }
+      .identity-switcher-label { display: block; margin-bottom: 13px; color: #f1cf69; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+      .identity-switcher-tabs { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 8px; padding: 7px; border: 1px solid rgba(241,207,105,.34); border-radius: 16px; background: rgba(255,255,255,.08); box-shadow: 0 14px 34px rgba(0,0,0,.16); }
+      .identity-switcher-tabs a { display: grid; gap: 3px; place-items: center; padding: 13px 16px; border-radius: 11px; color: #fff; transition: background .2s ease, transform .2s ease; }
+      .identity-switcher-tabs a strong { font: 600 20px/1 'Playfair Display', serif; }
+      .identity-switcher-tabs a small { color: #cbd6e5; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+      .identity-switcher-tabs a:first-child, .identity-switcher-tabs a:hover { background: #d6a72c; color: #071b3a; transform: translateY(-1px); }
+      .identity-switcher-tabs a:first-child small, .identity-switcher-tabs a:hover small { color: #071b3a; }
+      .identity-switcher-divider { display: grid; place-items: center; color: #f1cf69; font-size: 18px; }
+      @media (max-width: 520px) { .identity-switcher { padding: 25px 14px; } .identity-switcher-tabs { gap: 5px; padding: 5px; border-radius: 13px; } .identity-switcher-tabs a { padding: 11px 5px; border-radius: 9px; } .identity-switcher-tabs a strong { font-size: 17px; } .identity-switcher-tabs a small { font-size: 7px; letter-spacing: .04em; } .identity-switcher-divider { font-size: 15px; } }
+      .main-nav .nav-explore { position: relative; display: block; }
+      .main-nav .nav-explore > summary { list-style: none; cursor: pointer; padding: 31px 0; border-bottom: 2px solid transparent; font: inherit; }
+      .main-nav .nav-explore > summary::-webkit-details-marker { display: none; }
+      .main-nav .nav-explore > summary::after { content: '⌄'; margin-left: 6px; color: var(--gold); font-size: 12px; }
+      .main-nav .nav-explore[open] > summary { color: var(--gold); border-color: var(--gold); }
+      .main-nav .nav-explore-menu { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 20; min-width: 210px; transform: translateX(-50%); padding: 7px; border: 1px solid rgba(18,32,58,.14); border-radius: 10px; background: #fffdf8; box-shadow: 0 16px 30px rgba(7,27,58,.16); }
+      .main-nav .nav-explore-menu a { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border: 0; border-radius: 7px; color: var(--navy); line-height: 1.1; }
+      .main-nav .nav-explore-menu a:hover { background: #f5ead2; }
+      .main-nav .nav-explore-menu strong { font: 600 16px/1 'Playfair Display', serif; }
+      .main-nav .nav-explore-menu span { color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+      @media (max-width: 900px) { .main-nav.open .nav-explore > summary { padding: 8px 0; border: 0; } .main-nav.open .nav-explore-menu { position: static; min-width: 0; margin: 5px 0 8px; transform: none; padding: 5px; background: #f5ead2; border: 1px solid var(--line); box-shadow: none; } .main-nav.open .nav-explore-menu a { padding: 9px 12px; } }
+    </style>
   </head>
-  <body>
+  <body class="home-page">
     <div class="top-line" aria-label="Multitude Educational Research and Development Council in English, Bengali and Arabic"><div class="top-line-track"><div class="top-line-group"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div><div class="top-line-group" aria-hidden="true"><span>Multitude Educational Research &amp; Development Council</span><span lang="bn">বহুমুখী শিক্ষা, গবেষণা ও উন্নয়ন পরিষদ</span><span lang="ar" dir="rtl">مجلس التعليم والبحث والتطوير المتعدد</span></div></div></div>
     <header class="site-header" id="top">
       <a class="brand" href="index.html" aria-label="MERD Council home">
@@ -26,6 +58,7 @@
         <a href="blog.html">Blog</a>
         <a href="gallery.html">Gallery</a>
         <a href="publications.html">Publications</a>
+        <details class="nav-explore"><summary>Explore</summary><div class="nav-explore-menu"><a href="mlra.html"><strong>MLRA</strong><span>Literature &amp; Research</span></a><a href="ahigu.html"><strong>AHIGU</strong><span>Global University</span></a><a href="aquanova.html"><strong>AQUANOVA</strong><span>Fisheries &amp; Aquaculture</span></a></div></details>
         <a href="contact.html">Contact Us</a>
       </nav>
       <a class="nav-cta" href="publications.html">Explore the catalogue <span>↗</span></a>
@@ -45,23 +78,35 @@
 
       <section class="page-section split-section" id="about">
         <div class="about-side"><figure class="about-feature"><img src="DETAILS/IMG-20261113-WA0012.jpg" alt="Founder writing and researching" /><figcaption>Leadership grounded in learning, research and service.</figcaption></figure></div>
-        <div class="section-content"><h2>Institutional purpose, human responsibility.</h2><div class="profile-card"><img src="DETAILS/IMG-20261113-WA0012.jpg" alt="Founder portrait" /><div><p class="eyebrow">Founder-cum-Chairman & Director</p><h3>A.K.M. Kamil Hussain Talukder</h3></div></div><div class="quote">“Where words awaken conscience, and thoughts touch the soul.”</div></div>
+        <div class="section-content"><h2>Institutional purpose, human responsibility.</h2><div class="profile-card"><img src="DETAILS/IMG-20261113-WA0012.jpg" alt="Founder portrait" /><div><p class="eyebrow">Founder-cum-Chairman & Director</p><h3>A.K.M. Kamil Hussain Talukder Al-Imdadi</h3></div></div><div class="quote">“Where words awaken conscience, and thoughts touch the soul.”</div></div>
+      </section>
+
+      <section class="identity-switcher" aria-label="MERD institutional identities">
+        <div class="identity-switcher-shell">
+          <span class="identity-switcher-label">Explore our institutional identities</span>
+          <div class="identity-switcher-tabs">
+            <a href="mlra.html"><strong>MLRA</strong><small>Literature and Research</small></a>
+            <span class="identity-switcher-divider" aria-hidden="true">·</span>
+            <a href="ahigu.html"><strong>AHIGU</strong><small>Global University</small></a>
+            <span class="identity-switcher-divider" aria-hidden="true">·</span>
+            <a href="aetqb.html" aria-label="AETQB institutional identity"><strong>AETQB</strong><small>Anjuman-E-Tartilul Qur’an</small></a>
+          </div>
+        </div>
       </section>
 
       <section class="page-section light-panel" id="vision">
-        <div class="section-label">02A / Vision & mission</div>
-        <div class="editorial-grid"><div><h2>Ideas that educate.<br /><em>Research that serves.</em></h2><p class="source-line">Research is Growth · Development is Prosperity</p></div><div class="mission-lockup"><span>MISSION</span><strong>Advancing education, research, knowledge, skills and social well-being.</strong><small>Working Together for a Better Ummah</small></div></div>
-        <div class="board-block"><div class="section-label">Board of Directors</div><div class="board-card"><img src="DETAILS/IMG-20261113-WA0012.jpg" alt="Founder portrait" /><div><span>Founder-cum-Chairman & Director</span><h3>A.K.M. Kamil Hussain Talukder</h3></div></div><div class="board-pending">Additional board records withheld until client confirmation.</div></div>
+        <div class="editorial-grid"><div><h2>Ideas that educate.<br /><em>Research that serves.</em></h2><p class="source-line">Research is Growth · Development is Prosperity</p></div><div class="mission-lockup"><strong>Advancing education, research, knowledge, skills and social well-being.</strong><small>Working Together for a Better Ummah</small></div></div>
+        <div class="board-block"><div class="board-card"><img src="DETAILS/IMG-20261113-WA0012.jpg" alt="Founder portrait" /><div><span>Founder-cum-Chairman & Director</span><h3>A.K.M. Kamil Hussain Talukder Al-Imdadi</h3></div></div></div>
       </section>
 
       <section class="page-section dark-section" id="impact">
-        <div class="section-heading"><div><div class="section-label">03 / Education, research & social work</div><h2>From learning<br /><em>to lasting impact.</em></h2></div></div>
+        <div class="section-heading"><div><h2>From learning<br /><em>to lasting impact.</em></h2></div></div>
         <div class="focus-grid"><article><span>01</span><h3>Education</h3></article><article><span>02</span><h3>Islamic education</h3></article><article><span>03</span><h3>Research</h3></article><article><span>04</span><h3>Skill development</h3></article><article><span>05</span><h3>Social development</h3></article><article><span>06</span><h3>Scholarships</h3></article><article><span>07</span><h3>Literature</h3></article><article><span>08</span><h3>Publication</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>01</span><h3>Education</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>02</span><h3>Islamic education</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>03</span><h3>Research</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>04</span><h3>Skill development</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>05</span><h3>Social development</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>06</span><h3>Scholarships</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>07</span><h3>Literature</h3></article><article class="mobile-focus-clone" aria-hidden="true"><span>08</span><h3>Publication</h3></article></div>
         <div class="image-strip"><img src="DETAILS/IMG-20261210-WA0056.jpg" alt="Community event" /><img src="DETAILS/IMG-20261210-WA0092.jpg" alt="Publication event" /><img src="DETAILS/IMG-20261211-WA0000.jpg" alt="Press coverage" /></div>
       </section>
 
       <section class="page-section publications-section" id="publications">
-        <div class="section-heading"><div><div class="section-label">04 / Books & publications</div><h2>A catalogue of<br /><em>curiosity and conviction.</em></h2></div></div>
+        <div class="section-heading"><div><h2>A catalogue of<br /><em>curiosity and conviction.</em></h2></div></div>
         <div class="catalogue-tools"><input id="book-search" type="search" placeholder="Search titles…" aria-label="Search books" /><div id="book-count" class="book-count"></div></div>
         <div class="filter-row" id="category-filters" aria-label="Filter books"></div>
         <div id="book-grid" class="book-grid"></div>
@@ -73,12 +118,61 @@
         <div class="footer-note"><span>MERD COUNCIL</span><span>Working Together for a Better Ummah</span><span>Preview build · not publicly launched</span></div>
       </section>
       <section class="page-section resources-section" id="resources">
-        <div class="section-label">05A / Gallery & resources</div><h2>Selected <em>moments.</em></h2>
+        <h2>Selected <em>moments.</em></h2>
         <div class="gallery-grid" data-gallery><img src="DETAILS/IMG-20261210-WA0056.jpg" alt="Publication event" /><img src="DETAILS/IMG-20261210-WA0050.jpg" alt="Community programme" /><img src="DETAILS/IMG-20261210-WA0096.jpg" alt="Publication presentation" /><img src="DETAILS/IMG-20261210-WA0162.jpg" alt="Literary event" /><img src="DETAILS/IMG-20261210-WA0136.jpg" alt="Founder portrait" /><img src="DETAILS/IMG-20261211-WA0001.jpg" alt="Press coverage" /></div>
         <div class="downloads-block"><div class="section-label">Certificates & downloads</div><div class="download-row"><span>Akshar Nishith publication PDF</span><a href="DETAILS/অক্ষরনিশীথ 1.pdf" target="_blank" rel="noreferrer">Open PDF ↗</a></div><div class="download-row muted-row"><span>Registration and certificate documents</span><strong>Available after approval</strong></div></div>
       </section>
     </main>
     <dialog id="book-modal" class="book-modal"><button class="modal-close" aria-label="Close book detail">×</button><div id="book-detail"></div></dialog><dialog id="gallery-modal" class="gallery-modal"><button onclick="this.closest('dialog').close()" aria-label="Close image">×</button><img alt="Expanded gallery image"></dialog>
     <script src="book-details.js"></script><script src="script.js"></script><script>document.querySelector('[data-gallery]')?.addEventListener('click',e=>{const img=e.target.closest('img'),modal=document.querySelector('#gallery-modal');if(!img||!modal)return;modal.querySelector('img').src=img.src;modal.showModal()});document.querySelector('#gallery-modal')?.addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});</script>
+    <script src="book-folder-content.js"></script>
+    <script>
+      (() => {
+        const grid = document.querySelector('#book-grid');
+        const modal = document.querySelector('#book-modal');
+        const detail = document.querySelector('#book-detail');
+        const folderContent = window.MERD_FOLDER_BOOK_CONTENT || {};
+        const bookDetails = typeof MERD_BOOK_DETAILS !== 'undefined' ? MERD_BOOK_DETAILS : [];
+        const homeBooks = typeof books !== 'undefined' ? books : [];
+        if (!grid || !modal || !detail || !homeBooks.length) return;
+
+        const getBook = card => homeBooks.find(book => book.id === Number(card?.dataset.id));
+        const getContent = book => ({ ...(bookDetails[book.id - 1] || {}), ...(folderContent[book.title] || {}) });
+        const clean = value => String(value || '').replace(/^বিবরণ:\s*/, '').replace(/^বিষয়বস্তু:\s*/, '');
+
+        grid.querySelectorAll('.book-card').forEach(card => {
+          const book = getBook(card);
+          const content = book && getContent(book);
+          const title = content?.displayTitle || book?.title;
+          if (title) card.querySelector('h3').textContent = title;
+        });
+
+        grid.addEventListener('click', event => {
+          const card = event.target.closest('.book-card');
+          if (!card || event.target.closest('[data-card-action]')) return;
+          const book = getBook(card);
+          if (!book) return;
+          setTimeout(() => {
+            const content = getContent(book);
+            const englishOverview = content.enSubtitle || book.subtitle || 'Catalogue publication record.';
+            const bengaliOverview = content.bnSubtitle || '';
+            const englishDescription = book.subtitle || englishOverview;
+            const bengaliDescription = clean(content.bnDescription || 'বাংলা বিবরণ সরবরাহ করা হয়নি।');
+            const title = content.displayTitle || book.title;
+            const cover = book.cover
+              ? `<img src="DETAILS/${book.cover}" alt="${book.title} cover">`
+              : '<div class="book-cover-placeholder">MERD<br>PUBLICATION</div>';
+            detail.innerHTML = `<div class="book-detail premium-book-detail home-bilingual-detail">${cover}<div class="premium-book-copy"><div class="detail-meta">${book.category} · Publication ${String(book.id).padStart(2, '0')}</div><h2>${title}</h2><section class="home-language-block"><span>English overview</span><p>${englishOverview}</p></section>${bengaliOverview ? `<section class="home-language-block home-bengali-block" lang="bn"><span>বাংলা উপশিরোনাম</span><p>${bengaliOverview}</p></section>` : ''}<section class="home-language-block"><span>English description</span><p>${englishDescription}</p></section><section class="home-language-block home-bengali-block" lang="bn"><span>বাংলা বিবরণ</span><p>${bengaliDescription}</p></section><div class="book-action-row"><button class="button button-gold" data-home-add-cart>Add to Cart</button><button class="button button-dark" data-home-buy-now>Buy Now</button></div><p class="book-cart-status" aria-live="polite"></p></div></div>`;
+            if (!modal.open) modal.showModal();
+            const cart = () => JSON.parse(localStorage.getItem('merd-cart') || '[]');
+            detail.querySelector('[data-home-add-cart]').addEventListener('click', () => { const items = cart(); if (!items.includes(book.id)) items.push(book.id); localStorage.setItem('merd-cart', JSON.stringify(items)); detail.querySelector('.book-cart-status').textContent = 'Added to cart.'; });
+            detail.querySelector('[data-home-buy-now]').addEventListener('click', () => { localStorage.setItem('merd-cart', JSON.stringify([book.id])); location.href = 'checkout.html'; });
+          }, 0);
+        });
+      })();
+    </script>
+  <script>
+    (() => { const re=/A\.K\.M\. Kamil Hussain Talukder(?:\s+Al[- ]Imdadi)?/g, name='A.K.M. Kamil Hussain Talukder Al-Imdadi', walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode); nodes.forEach(node=>{node.nodeValue=node.nodeValue.replace(re,name); re.lastIndex=0;}); })();
+  </script>
   </body>
 </html>
